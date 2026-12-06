@@ -16,6 +16,9 @@ head = """<script>window.__HOSTED=true;window.__REKRUT_COL='rekrut';window.__fbR
 """
 assert '<meta name="theme-color"' in html
 html = html.replace('<meta name="theme-color"', head + '<meta name="theme-color"', 1)
+import time, re
+v = str(int(time.time()))
+html = re.sub(r'src="(apa|mapa|pasukan|klien|fb)\.js"', lambda m: f'src="{m.group(1)}.js?v={v}"', html)
 (out / 'index.html').write_text(html)
 shutil.copy(here / 'apa.js', out / 'apa.js')
 shutil.copy(here / 'mapa.js', out / 'mapa.js')
