@@ -4,11 +4,11 @@ App (PWA) untuk turunkan berat badan sehingga capai berat ideal: pemakanan, gym 
 
 **Ciri utama**
 - **Hari Ini:** timbang berat pagi (trend purata 7 hari), sasaran kalori/protein/air, checklist harian, sesi gym hari ini.
-- **Makan:** 📸 snap gambar pinggan → AI (Claude) kenal pasti makanan & kira kalori/makro → masuk log. Juga carian ~85 makanan Malaysia, makanan sendiri, 3 menu contoh yang diskala ikut sasaran.
+- **Makan:** ✍️ taip apa yang dimakan (cth "nasi lemak, 2 telur, teh o kosong") → app padankan dengan ~100 makanan Malaysia & kira kalori/protein — percuma, tanpa internet. Juga carian, makanan sendiri, butang "selalu makan", dan 3 menu contoh yang diskala ikut sasaran.
 - **Gym:** pelan ikut 3/4/5 hari. Setiap senaman ada gambar orang sebenar (posisi mula ↔ akhir), langkah, kesilapan biasa dan **tutorial bersuara**. Mod **Ikut Saya** kira rep dengan suara & mula pemasa rehat. **Kardio berpandu** (treadmill, basikal, elliptical, rowing, stair climber) dengan fasa & suara jurulatih. Pilih alat yang ada di gym — senaman diganti automatik.
 - **Progres:** graf, ringkasan, analisis mingguan adaptif (cadang laras kalori), pencapaian, ukuran badan.
 
-**Cara guna snap makanan:** Tetapan → masukkan API key Anthropic (console.anthropic.com) → Uji key. Key disimpan dalam phone sahaja dan tidak dimasukkan dalam backup.
+**Snap gambar AI (pilihan, berbayar):** tersembunyi dalam Tetapan → "Snap gambar makanan dengan AI". Hanya muncul di tab Makan jika API key Anthropic dimasukkan. Key disimpan dalam phone sahaja dan tidak dimasukkan dalam backup.
 
 **Fail**
 - `data.js` — senaman, kardio, teks suara.

@@ -2,8 +2,8 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f7a55">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,93 +14,106 @@
 <title>Berat Ideal</title>
 <style>
 :root{
-  --bg:#f2f6f5; --card:#fff; --ink:#13201d; --muted:#5b6b67; --line:#dce5e2;
-  --brand:#0f766e; --brand-ink:#fff; --brand-soft:#e0f2ef; --chip:#edf2f1;
-  --pos:#15803d; --neg:#c0392b; --warn:#b26a00; --accent:#7c3aed;
-  --shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+  --bg:#f3f6f4; --card:#fff; --ink:#13201a; --muted:#66756d; --line:#e2e9e5;
+  --brand:#0f7a55; --brand2:#2fb47f; --brand-ink:#fff; --brand-soft:#e6f4ee; --chip:#eef3f0; --field:#eef3f0;
+  --pos:#15803d; --neg:#c8423b; --warn:#c98a12; --shadow:0 6px 24px rgba(16,40,30,.07);
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0c1312; --card:#151f1d; --ink:#e4eeeb; --muted:#94a7a2; --line:#24332f;
-    --brand:#2dd4bf; --brand-ink:#04211d; --brand-soft:#123a35; --chip:#1b2826;
-    --pos:#4fd18b; --neg:#ff7b6b; --warn:#f0b04a; --accent:#a78bfa; --shadow:none;
-  }
-}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0d1512; --card:#15211c; --ink:#e7f0eb; --muted:#93a59b; --line:#24342d;
+  --brand:#2fb47f; --brand2:#5fd6a3; --brand-ink:#05241a; --brand-soft:#1a3a2d; --chip:#1c2b24; --field:#1c2b24;
+  --pos:#4fd18b; --neg:#ff7b6b; --warn:#f0b04a; --shadow:none; color-scheme:dark;
+}}
 *{box-sizing:border-box}
-html,body{overflow-x:hidden;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink);padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px}
-header h1{font-size:17px;margin:0;flex:1}
-header small{opacity:.85}
-nav.tabs{position:sticky;top:calc(46px + env(safe-area-inset-top));z-index:4;display:flex;gap:2px;padding:8px 10px;overflow-x:auto;scrollbar-width:none;background:var(--card);border-bottom:1px solid var(--line)}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);padding:14px 16px 0;padding-top:max(14px,env(safe-area-inset-top));max-width:760px;margin:0 auto}
+.brandrow{display:flex;align-items:center;gap:12px}
+.logo{width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-size:24px;flex:none}
+.brandtxt{flex:1;min-width:0}.brandtxt b{display:block;font-size:17px;line-height:1.25}.brandtxt small{color:var(--muted);font-size:15px}
+nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none;border-bottom:1px solid var(--line)}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs button{background:transparent;border:0;color:var(--muted);padding:8px 6px;border-radius:8px;white-space:nowrap;flex:1 0 auto;justify-content:center;font-size:13px}
-nav.tabs button.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
-main{max-width:760px;margin:0 auto;padding:16px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
-.card h2{font-size:16px;margin:0 0 10px}
-.card h3{font-size:14px;margin:12px 0 6px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 18px;font-weight:600;color:var(--muted);cursor:pointer;font-size:16px}
+nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+main{max-width:760px;margin:0 auto;padding:4px 16px calc(100px + env(safe-area-inset-bottom))}
+.eyebrow{color:var(--brand);letter-spacing:.14em;font-size:13px;font-weight:700;text-transform:uppercase;margin:20px 0 4px}
+.ph1{font-size:29px;font-weight:800;margin:0 0 4px;line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px}
+.hero{background:linear-gradient(135deg,#0b5a3f,#159067 60%,#35b985);color:#fff;border-radius:24px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero small,.hero .lbl{opacity:.88}
+.hero .big{font-size:44px;font-weight:800;line-height:1.1;margin:6px 0}
+.hero .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.hero .mini div{background:rgba(255,255,255,.14);border-radius:14px;padding:10px;font-size:13px;min-width:0}
+.hero .mini b{display:block;font-size:18px;margin-top:2px}
+.hero .bar{background:rgba(255,255,255,.22);height:12px}.hero .bar>i{background:#fff}
+.hero input{background:rgba(255,255,255,.95);color:#13201a;border:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h2{font-size:20px;margin:0 0 12px;font-weight:800}
+.card h3{font-size:17px;margin:16px 0 6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .spacer{flex:1}
-.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+.muted{color:var(--muted)} .small{font-size:15px} .tiny{font-size:14px}
 .pos{color:var(--pos)} .neg{color:var(--neg)} .warn{color:var(--warn)}
-button,.btn{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-button.pri{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-button.ghost{background:transparent}
-button.sm{padding:5px 9px;font-size:13px}
+button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px}
+button.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+button.ghost{background:transparent;border-color:transparent}
+button.sm{padding:9px 13px;font-size:15px;border-radius:12px}
 button.danger{color:var(--neg)}
-button:disabled{opacity:.5}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;min-width:0}
-input[type=checkbox]{width:auto}
-label.f{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
-label.f>input,label.f>select,label.f>textarea{margin-top:4px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:var(--chip);border-radius:12px;padding:10px}
-.stat b{display:block;font-size:20px}
-.stat span{font-size:12px;color:var(--muted)}
-.big{font-size:34px;font-weight:700;line-height:1.1}
-.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--brand);border-radius:99px}
+button:disabled{opacity:.45}
+input,select,textarea{color:var(--ink);background:var(--field);border:1px solid transparent;border-radius:14px;padding:13px 14px;width:100%;min-width:0;font-size:17px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand2);background:var(--card)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
+label.f{display:block;font-size:15px;color:var(--muted);margin-bottom:12px;font-weight:500}
+label.f>input,label.f>select,label.f>textarea{margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:var(--brand-soft);border-radius:16px;padding:12px}
+.stat b{display:block;font-size:23px;font-weight:800}
+.stat span{font-size:14px;color:var(--muted)}
+.grid4 .stat{padding:10px 4px;text-align:center}.grid4 .stat b{font-size:19px}
+.big{font-size:38px;font-weight:800;line-height:1.1}
+.bar{height:10px;background:var(--field);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--brand2);border-radius:99px}
 .bar.over>i{background:var(--neg)}
-.chip{display:inline-block;background:var(--chip);border-radius:99px;padding:3px 10px;font-size:12px;color:var(--muted)}
+.bar i.indet{width:40%;animation:ind 1.3s infinite ease-in-out}@keyframes ind{0%{margin-left:-40%}100%{margin-left:100%}}
+.chip{display:inline-block;background:var(--chip);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--muted);font-weight:600}
 .chip.on{background:var(--brand-soft);color:var(--brand)}
-.list>div{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.list>div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .list>div:last-child{border-bottom:0}
-.check{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.check{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .check:last-child{border-bottom:0}
-.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:14px}
-.tick.on{background:var(--pos);border-color:var(--pos);color:#fff}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:500}
+.tick{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:16px;font-weight:700}
+.tick.on{background:var(--brand2);border-color:var(--brand2);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:14px}
 td.r,th.r{text-align:right}
-.ex{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
-.ex .sets{display:grid;grid-template-columns:28px 1fr 1fr 44px;gap:6px;align-items:center;margin-top:8px}
-.ex .sets input{padding:7px 8px;text-align:center}
-.ex .sets .ok{padding:6px 0;justify-content:center}
-.ex .sets .ok.on{background:var(--pos);color:#fff;border-color:var(--pos)}
-details{border-bottom:1px solid var(--line);padding:10px 0}
+.ex .sets{display:grid;grid-template-columns:30px 1fr 1fr 52px;gap:8px;align-items:center;margin-top:10px}
+.ex .sets input{padding:11px 8px;text-align:center}
+.ex .sets .ok{padding:10px 0;justify-content:center}
+.ex .sets .ok.on{background:var(--brand2);color:#fff;border-color:var(--brand2)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
 details:last-child{border-bottom:0}
-summary{cursor:pointer;font-weight:600}
-details p,details li{color:var(--ink)}
-.note{background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14px}
-.alert{background:#fff4e0;color:#6b4200;border-radius:12px;padding:10px 12px;font-size:14px}
+summary{cursor:pointer;font-weight:700}
+.note{background:var(--brand-soft);border-radius:16px;padding:14px 16px;font-size:16px}
+.alert{background:#fff4e0;color:#6b4200;border-radius:16px;padding:14px 16px}
 @media (prefers-color-scheme: dark){.alert{background:#3a2a0d;color:#f6d79a}}
-svg text{fill:var(--muted);font-size:11px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:50;font-size:14px;max-width:90vw}
-.seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px}
-.seg button{border:0;background:transparent;padding:5px 10px;font-size:13px}
-.seg button.on{background:var(--card);box-shadow:var(--shadow);font-weight:600}
-.days{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.days label{display:flex;align-items:center;gap:4px;background:var(--chip);border-radius:8px;padding:6px 8px;color:var(--ink)}
-.food-res{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:6px}
-.food-res>div{padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:8px}
+svg text{fill:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:14px;z-index:60;font-size:16px;max-width:90vw;font-weight:600}
+.seg{display:inline-flex;background:var(--field);border-radius:14px;padding:4px}
+.seg button{border:0;background:transparent;padding:8px 14px;font-size:15px}
+.seg button.on{background:var(--card);box-shadow:var(--shadow)}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.days label{display:flex;align-items:center;gap:6px;background:var(--field);border-radius:12px;padding:9px 11px;color:var(--ink);font-weight:600}
+.food-res{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:16px;margin-top:8px}
+.food-res>div{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:10px}
 .food-res>div:last-child{border-bottom:0}
-.food-res>div:hover{background:var(--chip)}
-.badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:31%;min-width:90px;background:var(--chip);border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;opacity:.45}
+.food-res>div:active{background:var(--field)}
+.badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:31%;min-width:96px;background:var(--field);border-radius:16px;padding:12px 6px;text-align:center;font-size:14px;opacity:.45}
 .badge.on{opacity:1;background:var(--brand-soft)}
-.badge b{font-size:22px}
-.media{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:3/2}
+.badge b{font-size:26px}
+.dot{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none;background:var(--brand-soft)}
+.media{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:3/2}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media img.b{opacity:0}
 .media.loop img.b{animation:fx 3.4s infinite ease-in-out}
@@ -109,46 +122,47 @@ svg text{fill:var(--muted);font-size:11px}
 .media.manual img.b.on{opacity:1}
 #cmed.media.manual img.b{transition:opacity .25s}
 .media.sm{aspect-ratio:16/7}
-.thumbx{width:54px;height:40px;border-radius:8px;object-fit:cover;flex:none;background:var(--chip)}
+.thumbx{width:60px;height:46px;border-radius:12px;object-fit:cover;flex:none;background:var(--field)}
 .ovw{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
-.ovh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;background:var(--brand);color:var(--brand-ink);padding:10px 10px;padding-top:max(10px,env(safe-area-inset-top))}
-.ovh button{color:inherit;border:0;background:transparent}
-.ovb{max-width:760px;margin:0 auto;padding:14px}
+.ovh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;background:var(--bg);padding:10px 10px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line);font-size:17px}
+.ovh button{border:0;background:transparent;color:var(--brand)}
+.ovb{max-width:760px;margin:0 auto;padding:16px}
 body.noscroll{overflow:hidden}
 .steps{counter-reset:s;margin:0;padding:0;list-style:none}
-.steps li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.steps li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
 .steps li:last-child{border:0}
-.steps li::before{counter-increment:s;content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:12px;font-weight:700}
-.steps li.on{color:var(--brand);font-weight:600}.steps li.on::before{background:var(--brand);color:var(--brand-ink)}
-.mist>div{display:flex;gap:8px;font-size:14px;padding:4px 0}
-.cnt{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:14px;padding:6px 14px;text-align:center}
-.cnt b{display:block;font-size:54px;line-height:1}.cnt span{font-size:12px;opacity:.8}
-.cuebar{margin-top:10px;background:var(--brand-soft);color:var(--brand);border-radius:12px;padding:12px;text-align:center;font-size:20px;font-weight:700}
-.restbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.restbar b{flex:1;font-size:24px;text-align:center}.restbar button{background:transparent;color:inherit;border-color:currentColor}
-.tl{position:relative;display:flex;gap:2px;margin-top:12px;height:12px}.tl i{border-radius:3px;opacity:.85}
-.tl s{position:absolute;top:-4px;width:3px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-1px)}
-.tog{width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;flex:none}
-.tog i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
-.tog.on{background:var(--brand)}.tog.on i{left:21px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.grid4 .stat{padding:8px 4px;text-align:center}.grid4 .stat b{font-size:17px}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px}.qty b{padding:0 8px;font-size:13px}.qty button{border:0;border-radius:0;padding:5px 10px}
-.conf{display:inline-block;font-size:11px;border-radius:99px;padding:1px 7px;margin-top:3px}.conf.tinggi{background:#dcfce7;color:#166534}.conf.sederhana{background:#fef3c7;color:#92400e}.conf.rendah{background:#fee2e2;color:#991b1b}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-size:14px;font-weight:800}
+.steps li.on{color:var(--brand);font-weight:700}.steps li.on::before{background:var(--brand);color:#fff}
+.mist>div{display:flex;gap:8px;font-size:16px;padding:5px 0}
+.cnt{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:16px;padding:8px 16px;text-align:center}
+.cnt b{display:block;font-size:60px;line-height:1}.cnt span{font-size:14px;opacity:.85}
+.cuebar{margin-top:12px;background:linear-gradient(135deg,#0b5a3f,#159067 60%,#35b985);color:#fff;border-radius:18px;padding:16px;text-align:center;font-size:24px;font-weight:800}
+.restbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;background:linear-gradient(135deg,#0b5a3f,#159067);color:#fff;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.restbar b{flex:1;font-size:28px;text-align:center}.restbar button{background:rgba(255,255,255,.15);color:#fff;border-color:transparent}
+.tl{position:relative;display:flex;gap:2px;margin-top:14px;height:14px}.tl i{border-radius:4px;opacity:.9}
+.tl s{position:absolute;top:-4px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.tog{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none}
+.tog i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on{background:var(--brand2)}.tog.on i{left:23px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:4px;background:var(--card)}.qty b{padding:0 10px;font-size:15px}.qty button{border:0;border-radius:0;padding:7px 13px}
+.conf{display:inline-block;font-size:13px;border-radius:99px;padding:2px 8px;margin-top:3px;font-weight:600}.conf.tinggi{background:#dcfce7;color:#166534}.conf.sederhana{background:#fef3c7;color:#92400e}.conf.rendah{background:#fee2e2;color:#991b1b}
 .scanl{position:absolute;left:0;right:0;height:3px;background:#2dd4bf;box-shadow:0 0 16px #2dd4bf;animation:scan 2s infinite ease-in-out}
 @keyframes scan{0%{top:5%}50%{top:92%}100%{top:5%}}
-.bar i.indet{width:40%;animation:ind 1.3s infinite ease-in-out}@keyframes ind{0%{margin-left:-40%}100%{margin-left:100%}}
+.parsed>div{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.parsed>div:last-child{border:0}
+.parsed select{padding:8px 10px;font-size:15px;margin-top:4px}
 </style>
 </head>
 <body>
-<header><h1>⚖️ Berat Ideal</h1><small id="hdr"></small></header>
-<nav class="tabs" id="tabs"></nav>
+<header class="top" id="top"><div class="brandrow"><div class="logo">⚖️</div><div class="brandtxt"><b>BERAT IDEAL</b><small id="hdr"></small></div></div>
+<nav class="tabs" id="tabs"></nav></header>
 <main id="app"></main>
 <div id="ov"></div>
 <audio id="voice" preload="auto"></audio>
 <script src="data.js"></script>
 <script>
 /* ================= DATA ================= */
-const APP_VERSION='1.1.0';
+const APP_VERSION='1.2.0';
 const KEY='berat-ideal-v1';
 let DB=load();
 function load(){ let d; try{ d=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ d={}; }
@@ -202,7 +216,7 @@ const FOODS=[
  ['jagung','Jagung rebus','1 tongkol',120,4,27,1.5],
  ['ayamd','Dada ayam bakar / air fryer','100g (1 tapak tangan)',165,31,0,3.6],
  ['ayamg','Ayam goreng berempah','1 ketul',290,22,10,18],
- ['ayamk','Ayam goreng (buang kulit)','1 ketul',200,24,5,9],
+ ['ayamk','Ayam goreng tanpa kulit','1 ketul',200,24,5,9],
  ['kari','Kari ayam + kuah','1 ketul',300,22,8,20],
  ['daging','Daging lembu tanpa lemak','100g',190,26,0,9],
  ['rendang','Rendang daging','1 senduk (100g)',250,20,6,17],
@@ -254,8 +268,34 @@ const FOODS=[
  ['pizza','Pizza','1 slice',285,12,36,10],
  ['satay','Satay ayam','5 cucuk + kuah',300,25,12,17],
  ['coklat','Coklat','1 bar kecil (40g)',210,3,24,12],
- ['aiskrim','Aiskrim','1 skop',140,2,16,7]
+ ['aiskrim','Aiskrim','1 skop',140,2,16,7],
+ ['ngayam','Nasi goreng ayam','1 pinggan',620,22,78,23],
+ ['ndagang','Nasi dagang + gulai ikan','1 pinggan',600,22,80,20],
+ ['lontong','Lontong','1 mangkuk',450,12,55,20],
+ ['mkari','Mee kari','1 mangkuk',550,20,55,28],
+ ['mrebus','Mee rebus','1 pinggan',500,18,75,14],
+ ['rjohn','Roti john','1 batang',600,25,60,28],
+ ['rbakar','Roti bakar kaya mentega','2 keping',300,6,38,14],
+ ['amerah','Ayam masak merah','1 ketul + kuah',320,24,12,20],
+ ['supayam','Sup ayam','1 mangkuk',180,20,8,7],
+ ['kek','Kek','1 potong',350,4,45,17],
+ ['lapis','Kuih lapis','1 potong',150,2,28,4],
+ ['tebu','Air tebu','1 gelas',180,0,45,0],
+ ['jus','Jus oren / buah (kotak)','1 gelas',120,1,28,0],
+ ['milopanas','Milo panas','1 cawan',160,5,26,4],
+ ['nesais','Nescafe ais','1 gelas',160,3,26,5],
+ ['popia','Popia goreng','2 biji',200,4,20,12],
+ ['nugget','Nugget ayam','5 ketul',250,12,15,16],
+ ['sosej','Sosej ayam','2 batang',180,8,6,14]
 ];
+// Kata kunci tambahan untuk "taip makanan"
+const ALIAS={nasi:'nasi senduk',nasip:'nasi pinggan',nasib:'brown rice',nlemak:'nasi lemak nl',nlemaka:'nasi lemak ayam',ngoreng:'nasi goreng kampung ng',ngayam:'nasi goreng ayam',nayam:'nasi ayam chicken rice',nkandar:'nasi kandar banjir',nberiani:'beriani briyani biryani',
+ rcanai:'roti canai kosong',rtelur:'roti telur',ckt:'kuey teow goreng char',msup:'mee sup',mgoreng:'mee goreng mamak',maggig:'maggi goreng',maggis:'maggi sup kari',
+ ayamd:'dada ayam bakar grill chicken breast',ayamg:'ayam goreng',ayamk:'ayam goreng tanpa kulit',telur:'telur rebus egg',telurd:'telur goreng dadar mata',putih:'putih telur',
+ tehtarik:'teh tarik',kopisusu:'kopi susu nescafe tarik kopi',milo:'milo ais',tehol:'teh o ais limau',kosong:'teh o kosong kopi o kosong kosong',tehok:'teh o kopi o manis',sirap:'sirap bandung',soft:'coke pepsi tin minuman',
+ susul:'susu low fat',susuf:'susu full cream',whey:'whey protein shake',yogurt:'yogurt greek',sayur:'sayur goreng campur kangkung sawi',sayurr:'sayur rebus sup sayur',ikanb:'ikan bakar kembung',ikang:'ikan goreng',
+ kurma:'kurma tamar',pisang:'pisang banana',epal:'epal apple',gpisang:'goreng pisang cekodok',satay:'satay sate',burger:'burger',pizza:'pizza',kosong2:''};
+function ftoks(f){ return (f[1]+' '+(ALIAS[f[0]]||'')).toLowerCase().replace(/[()\/,.+-]/g,' ').split(/\s+/).filter(Boolean); }
 const FMAP={}; FOODS.forEach(f=>FMAP[f[0]]=f);
 function allFoods(){ return FOODS.concat((DB.customFoods||[]).map(c=>[c.id,c.n,c.u,c.k,c.p,c.c,c.f])); }
 function foodById(id){ return FMAP[id]||allFoods().find(f=>f[0]===id); }
@@ -355,19 +395,19 @@ function nextSession(){ const P=plan(); const done=DB.workouts.filter(w=>P.s.som
 /* ================= UI ================= */
 const TABS=[['home','🏠 Hari Ini'],['food','🍽️ Makan'],['gym','🏋️ Gym'],['prog','📈 Progres'],['guide','📘 Panduan'],['set','⚙️ Tetapan']];
 let tab='home', foodDate=today(), chartRange=90;
-function nav(){ $('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${n}</button>`).join(''); }
+function nav(){ $('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${n}</button>`).join(''); const on=$('#tabs .on'); if(on) $('#tabs').scrollLeft=on.offsetLeft-16; }
 function go(t){ tab=t; render(); window.scrollTo(0,0); }
 function render(){
   if(!DB.profile){ $('#tabs').style.display='none'; $('#hdr').textContent=''; $('#app').innerHTML=profileForm(true); return; }
   $('#tabs').style.display=''; nav();
-  const c=calc(); $('#hdr').textContent=r1(c.kg)+' kg → '+DB.profile.goalKg+' kg';
+  const c=calc(); $('#hdr').textContent=(DB.profile.name?DB.profile.name+' · ':'')+r1(c.kg)+' kg → '+DB.profile.goalKg+' kg';
   $('#app').innerHTML=({home:vHome,food:vFood,gym:vGym,prog:vProg,guide:vGuide,set:vSet}[tab])();
 }
 
 /* ---------- Profil ---------- */
 function profileForm(first){
   const p=DB.profile||{sex:'L',age:'',height:'',startKg:'',goalKg:'',act:'duduk',gymDays:4,pace:0.5,level:'pemula',days:[1,2,4,5],name:''};
-  return `${first?`<div class="card"><h2>Selamat datang 👋</h2><p class="muted small">Isi maklumat ni sekali sahaja. App akan kira kalori, protein, pelan makan &amp; pelan gym yang sesuai, dan jejak progres kau setiap hari sampai capai berat ideal.</p></div>`:''}
+  return `${first?`${pageHead('Selamat datang','Jom capai berat ideal 💪','Isi maklumat ni sekali sahaja. App kira kalori, protein, pelan makan & pelan gym yang sesuai untuk kau.')}`:''}
   <div class="card"><h2>${first?'Maklumat diri':'Edit profil'}</h2>
   <label class="f">Nama (pilihan)<input id="p_name" value="${esc(p.name)}" placeholder="cth: Lukman"></label>
   <div class="grid2">
@@ -426,52 +466,43 @@ function vHome(){
    [gymToday?done:(done||L.cardio),gymToday?'Sesi gym':'Rehat aktif (jalan / cardio ringan)',done?'Selesai':(gymToday?ns.n:'')]
   ];
   const score=items.filter(i=>i[0]).length;
-  setTimeout(dailyCheckToast,0);
+  const kLeft=Math.round(c.kcal-ft.k), pLeft=Math.max(0,Math.round(c.protein-ft.p));
   return `
-  <div class="card">
-   <div class="row"><div><div class="muted small">${fmtDL(t)}</div><h2 style="margin:2px 0 0">Hai${p.name?' '+esc(p.name):''} 👋</h2></div><div class="spacer"></div><span class="chip on">🔥 Streak timbang: ${weighStreak()} hari</span></div>
+  ${pageHead('Pusat kawalan berat','Hai'+(p.name?' '+esc(p.name):'')+' 👋',fmtDL(t)+' · 🔥 streak timbang '+weighStreak()+' hari')}
+  <div class="hero">
+   <small>Berat trend (purata 7 hari)</small>
+   <div class="big">${r1(c.kg)} kg</div>
+   <div>${lost>0?'Dah turun <b>'+r1(lost)+' kg</b>':'Mula perjalanan hari ini'} · ${Math.round(pct)}% ke sasaran</div>
+   <div class="bar" style="margin-top:12px"><i style="width:${pct}%"></i></div>
+   <div class="mini"><div>Mula<b>${p.startKg} kg</b></div><div>Baki<b>${r1(c.remain)} kg</b></div><div>Sasaran<b>${p.goalKg} kg</b></div></div>
   </div>
   <div class="card">
    <h2>⚖️ Timbang hari ini</h2>
-   <div class="row"><input id="wIn" type="number" step="0.1" inputmode="decimal" placeholder="Berat (kg)" value="${weighed?lw.kg:''}" style="flex:1;font-size:20px"><button class="pri" onclick="addWeight()">Simpan</button></div>
-   <p class="tiny muted" style="margin:8px 0 0">Timbang setiap pagi selepas ke tandas, sebelum makan/minum, pakaian minimum. Berat harian naik turun 0.5–1.5 kg itu normal (air, garam, karbo) — app guna <b>purata 7 hari</b> untuk tengok trend sebenar.</p>
+   <div class="row"><input id="wIn" type="number" step="0.1" inputmode="decimal" placeholder="Berat (kg)" value="${weighed?lw.kg:''}" style="flex:1;font-size:24px;font-weight:700"><button class="pri" onclick="addWeight()" style="padding:15px 20px">Simpan</button></div>
+   <p class="tiny muted" style="margin:10px 0 0">Timbang setiap pagi selepas tandas, sebelum makan. Naik turun 0.5–1.5 kg sehari itu normal — app guna <b>purata 7 hari</b>.</p>
   </div>
-  <div class="card">
-   <div class="row"><div><div class="muted small">Berat trend (purata 7 hari)</div><div class="big">${r1(c.kg)} <span style="font-size:16px">kg</span></div></div><div class="spacer"></div>
-   <div style="text-align:right"><div class="muted small">Dah turun</div><div style="font-size:22px;font-weight:700" class="${lost>0?'pos':''}">${lost>0?'−':''}${r1(Math.abs(lost))} kg</div></div></div>
-   <div class="bar" style="margin:10px 0 6px"><i style="width:${pct}%"></i></div>
-   <div class="row small muted"><span>Mula ${p.startKg} kg</span><div class="spacer"></div><b style="color:var(--brand)">${Math.round(pct)}%</b><div class="spacer"></div><span>Sasaran ${p.goalKg} kg</span></div>
-   <p class="small" style="margin:10px 0 0">Baki <b>${r1(c.remain)} kg</b>. ${etaText(c)}</p>
+  <div class="grid2" style="gap:12px;margin-bottom:14px">
+   <div class="card" style="margin:0"><div class="small muted">Baki kalori</div><div class="big" style="font-size:30px;margin:4px 0" class="${kLeft<0?'neg':''}">${kLeft}</div><div class="small" style="color:var(--brand)">${Math.round(ft.k)} / ${c.kcal} kcal</div><div class="bar ${kLeft<0?'over':''}"><i style="width:${Math.min(100,ft.k/c.kcal*100)}%"></i></div></div>
+   <div class="card" style="margin:0"><div class="small muted">Protein lagi</div><div class="big" style="font-size:30px;margin:4px 0">${pLeft}g</div><div class="small" style="color:var(--brand)">${Math.round(ft.p)} / ${c.protein} g</div><div class="bar"><i style="width:${Math.min(100,ft.p/c.protein*100)}%"></i></div></div>
+   <div class="card" style="margin:0" onclick="water(1)"><div class="small muted">💧 Air</div><div class="big" style="font-size:30px;margin:4px 0">${r1(L.water*0.25)}L</div><div class="small" style="color:var(--brand)">sasaran ${c.water} L · tekan +1 gelas</div></div>
+   <div class="card" style="margin:0"><div class="small muted">👣 Langkah</div><input type="number" inputmode="numeric" value="${L.steps}" placeholder="0" onchange="setDaily('steps',this.value)" style="font-size:24px;font-weight:800;padding:6px 10px;margin:4px 0"><div class="small" style="color:var(--brand)">sasaran ${c.steps.toLocaleString()}</div></div>
   </div>
+  <button class="pri" style="width:100%;justify-content:center;padding:15px;margin-bottom:14px" onclick="go('food')">🍽️ Log makanan</button>
   <div class="card">
-   <h2>🎯 Sasaran harian</h2>
-   <div class="grid3">
-    <div class="stat"><b>${c.kcal}</b><span>kcal</span></div>
-    <div class="stat"><b>${c.protein}g</b><span>protein</span></div>
-    <div class="stat"><b>${c.water}L</b><span>air</span></div>
-   </div>
-   ${macroBars(ft,c)}
-   <div class="row" style="margin-top:10px"><button class="sm" onclick="go('food')">+ Log makanan</button><span class="tiny muted">Baki kalori: <b>${Math.round(c.kcal-ft.k)}</b> kcal</span></div>
-  </div>
-  <div class="card">
-   <h2>${gymToday?'🏋️ Hari gym':'🚶 Hari rehat'}</h2>
-   ${gymToday?(done?`<p class="pos">✅ Sesi gym hari ini selesai. Mantap!</p>`:`<p style="margin:0 0 8px">Sesi seterusnya: <b>${ns.n}</b> · ${ns.ex.length} senaman · ~60 min</p><button class="pri" onclick="startWorkout('${ns.id}')">Mula sesi</button>`)
-    :`<p class="small" style="margin:0 0 8px">Badan bina otot masa rehat. Sasaran: <b>${c.steps.toLocaleString()} langkah</b> atau jalan laju 30–45 min. Elak duduk lama.</p>${done?'<p class="pos small">✅ Ada sesi tambahan hari ini.</p>':''}`}
+   <h2>${gymToday?'🏋️ Hari gym':'🚶 Hari rehat aktif'}</h2>
+   ${gymToday?(done?`<p class="pos" style="margin:0">✅ Sesi gym hari ini selesai. Mantap!</p>`:`<div class="list" style="margin-bottom:12px"><div><div class="dot">💪</div><div style="flex:1"><b>${ns.n}</b><div class="small muted">${ns.ex.length} senaman · ~60 min · tutorial bersuara</div></div></div></div><button class="pri" style="width:100%;justify-content:center" onclick="startWorkout('${ns.id}')">▶ Mula sesi</button>`)
+    :`<p style="margin:0 0 12px">Badan bina otot masa rehat. Sasaran <b>${c.steps.toLocaleString()} langkah</b> atau jalan laju 30–45 min.</p><button style="width:100%;justify-content:center" onclick="go('gym');setTimeout(()=>document.getElementById('cardioCard')?.scrollIntoView(),60)">🏃 Kardio ringan berpandu</button>${done?'<p class="pos small">✅ Ada sesi tambahan hari ini.</p>':''}`}
   </div>
   <div class="card">
    <div class="row"><h2 style="margin:0">✅ Checklist hari ini</h2><div class="spacer"></div><span class="chip ${score>=6?'on':''}">${score}/${items.length}</span></div>
-   ${items.map(([ok,n,v])=>`<div class="check"><div class="tick ${ok?'on':''}">${ok?'✓':''}</div><div style="flex:1">${n}<div class="tiny muted">${v}</div></div></div>`).join('')}
-   <h3>Rekod cepat</h3>
-   <div class="row" style="margin-bottom:8px"><span style="flex:1">💧 Air: <b>${L.water}</b> gelas (250ml)</span><button class="sm" onclick="water(-1)">−</button><button class="sm pri" onclick="water(1)">+1 gelas</button></div>
-   <div class="grid2">
-    <label class="f">👣 Langkah<input type="number" inputmode="numeric" value="${L.steps}" onchange="setDaily('steps',this.value)"></label>
-    <label class="f">😴 Tidur malam tadi (jam)<input type="number" step="0.5" inputmode="decimal" value="${L.sleep}" onchange="setDaily('sleep',this.value)"></label>
-   </div>
-   ${!gymToday?`<label class="row small"><input type="checkbox" ${L.cardio?'checked':''} onchange="setDaily('cardio',this.checked)"> Dah buat rehat aktif / cardio ringan</label>`:''}
+   ${items.map(([ok,n,v])=>`<div class="check"><div class="tick ${ok?'on':''}">${ok?'✓':''}</div><div style="flex:1;font-weight:600">${n}<div class="small muted" style="font-weight:400">${v}</div></div></div>`).join('')}
+   <div class="row" style="margin-top:12px"><span style="flex:1">💧 <b>${L.water}</b> gelas air</span><button class="sm" onclick="water(-1)">−</button><button class="sm pri" onclick="water(1)">+1 gelas</button></div>
+   <label class="f" style="margin-top:12px">😴 Tidur malam tadi (jam)<input type="number" step="0.5" inputmode="decimal" value="${L.sleep}" onchange="setDaily('sleep',this.value)"></label>
+   ${!gymToday?`<label class="row"><input type="checkbox" ${L.cardio?'checked':''} onchange="setDaily('cardio',this.checked)"> Dah buat rehat aktif / kardio ringan</label>`:''}
   </div>
   ${adviceCard(true)}`;
 }
-function dailyCheckToast(){}
+function pageHead(e,t,sub){ return `<div class="eyebrow">${e}</div><div class="ph1">${t}</div>${sub?`<p class="sub">${sub}</p>`:''}`; }
 function etaText(c){
   const reg=regression(); const p=DB.profile;
   if(c.remain<=0) return '🎉 <b>Tahniah! Kau dah capai berat sasaran.</b> Tukar ke mod kekal: naikkan kalori ke ~'+c.tdee+' kcal.';
@@ -516,14 +547,16 @@ function vFood(){
   const c=calc(), L=DB.food[foodDate]||[], ft=foodTotals(foodDate);
   const meals=['Sarapan','Tengah hari','Petang','Malam','Snek'];
   return `
+  ${pageHead('Pemakanan','Makan hari ini','Taip apa kau makan — app kira kalori & protein.')}
   <div class="card">
    <div class="row"><button class="sm" onclick="fd(-1)">‹</button><b style="flex:1;text-align:center">${foodDate===today()?'Hari ini':fmtDL(foodDate)}</b><button class="sm" onclick="fd(1)" ${foodDate>=today()?'disabled':''}>›</button></div>
    ${macroBars(ft,c)}
    <p class="small" style="margin:10px 0 0">Baki: <b>${Math.round(c.kcal-ft.k)} kcal</b> · protein lagi <b>${Math.max(0,Math.round(c.protein-ft.p))} g</b></p>
   </div>
+  ${typedCard()}
   ${snapCard()}
   <div class="card">
-   <h2>+ Cari / tambah manual</h2>
+   <h2>🔍 Cari dalam senarai</h2>
    <div class="row" style="margin-bottom:8px">${meals.map(m=>`<button class="sm ${fMeal===m?'pri':''}" onclick="fMeal='${m}';render()">${m}</button>`).join('')}</div>
    <input id="fq" placeholder="Cari: nasi, ayam, roti canai, teh tarik…" value="${esc(fQuery)}" oninput="fQuery=this.value;showFoods()">
    <div id="fres" class="food-res"></div>
@@ -621,6 +654,7 @@ function vGym(){
   const wk=DB.workouts.filter(w=>w.d>=addDays(today(),-6)).length;
   const swapped=P.s.flatMap(s=>s.ex).filter(([id])=>resolveEx(id)!==id).length;
   return `
+  ${pageHead('Latihan','Gym & kardio','Tutorial bersuara, kira rep & kardio berpandu.')}
   <div class="card">
    <div class="row"><h2 style="margin:0">${P.n}</h2><div class="spacer"></div><span class="chip ${wk>=p.gymDays?'on':''}">Minggu ini: ${wk}/${p.gymDays}</span></div>
    <p class="small muted">${P.why}</p>
@@ -792,9 +826,61 @@ function startCardio(mk,pid){ clearOv(); const C=CARDIO[mk], pg=C.progs.find(p=>
   loop(); ovT.push(setInterval(loop,120));
 }
 
-/* ---------- Snap makanan (AI) ---------- */
+/* ---------- Taip makanan (percuma, tanpa AI) ---------- */
+const QW={satu:1,se:1,sebiji:1,sekeping:1,segelas:1,secawan:1,sepinggan:1,semangkuk:1,seketul:1,sebungkus:1,dua:2,tiga:3,empat:4,lima:5,enam:6,separuh:0.5,setengah:0.5,half:0.5,suku:0.25};
+const STOP=new Set(['dengan','and','sikit','sedikit','je','jer','saja','sahaja','makan','minum','tadi','pagi','tengahari','malam','petang','yang','ada','biji','keping','gelas','cawan','mangkuk','ketul','bungkus','tin','skop','sudu','ekor','cucuk','potong','batang','gram','g']);
+let typed=null; // {meal, rows:[{text,q,id,alts,k,p}]}
+function parseFoods(text){
+  const foods=allFoods(); const fT=foods.map(f=>({f,t:ftoks(f),u:f[2].toLowerCase(),nt:[...new Set(f[1].toLowerCase().replace(/\(.*?\)/g,' ').replace(/[\/,.+-]/g,' ').split(/\s+/).filter(Boolean))]}));
+  return text.split(/,|\n|;|\+|\bdan\b|\band\b|&/i).map(x=>x.trim()).filter(Boolean).map(part=>{
+    let q=1; const low=part.toLowerCase();
+    const num=low.match(/(\d+(?:[.,]\d+)?|\d\/\d)/); if(num){ const v=num[1].includes('/')?eval(num[1]):parseFloat(num[1].replace(',','.')); if(v>0&&v<20) q=v; }
+    const words=low.replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean);
+    words.forEach(w=>{ if(QW[w]!=null&&!num) q=QW[w]; });
+    const toks=words.filter(w=>!QW[w]&&!/^\d/.test(w)&&!STOP.has(w));
+    const scored=fT.map(({f,t,u,nt})=>{ let sc=0; toks.forEach(w=>{ if(t.includes(w)) sc+=2; else if(t.some(x=>x.length>3&&(x.startsWith(w)||w.startsWith(x)))) sc+=1; else if(u.includes(w)) sc+=0.5; });
+      const miss=nt.filter(x=>!toks.includes(x)).length; return {f,sc:sc-miss*0.3}; }).filter(x=>x.sc>0.9).sort((a,b)=>b.sc-a.sc);
+    if(/pinggan/.test(low)&&/nasi/.test(low)&&!toks.some(w=>['lemak','goreng','ayam','kandar','beriani','dagang','kerabu'].includes(w))){ const i=scored.findIndex(x=>x.f[0]==='nasip'); if(i>0) scored.unshift(scored.splice(i,1)[0]); }
+    const best=scored[0];
+    return {text:part,q,id:best&&best.sc>=1.7?best.f[0]:'',alts:scored.slice(0,6).map(x=>x.f[0]),k:'',p:''}; });
+}
+function typedCard(){
+  const recent=[]; Object.keys(DB.food).sort().reverse().slice(0,14).forEach(d=>DB.food[d].forEach(x=>{ if(x.id&&!x.ai&&!recent.includes(x.id)&&foodById(x.id)) recent.push(x.id); }));
+  return `<div class="card"><h2>✍️ Taip apa kau makan</h2>
+   <textarea id="typedIn" rows="2" placeholder="cth: nasi lemak, 2 telur rebus, teh o kosong" style="font-size:18px">${typed?esc(typed.src||''):''}</textarea>
+   <div class="row" style="margin-top:10px"><button class="pri" style="flex:1;justify-content:center" onclick="typedParse()">Kira kalori</button></div>
+   <p class="tiny muted" style="margin:8px 0 0">Pisahkan dengan koma. Boleh tulis jumlah: "2 telur", "separuh pinggan nasi", "1.5 senduk nasi".</p>
+   ${typed?typedPreview():''}
+   ${recent.length&&!typed?`<h3>⚡ Selalu makan</h3><div class="row" style="gap:8px">${recent.slice(0,10).map(id=>`<button class="sm" onclick="quickAdd('${id}')">+ ${esc(foodById(id)[1])}</button>`).join('')}</div>`:''}
+  </div>`;
+}
+function typedPreview(){ const T=typed, meals=['Sarapan','Tengah hari','Petang','Malam','Snek']; let tot=0, pr=0;
+  const rows=T.rows.map((r,i)=>{ const f=r.id&&foodById(r.id); const k=f?f[3]*r.q:(+r.k||0)*r.q; tot+=k; pr+=f?f[4]*r.q:(+r.p||0)*r.q;
+    return `<div><div style="flex:1;min-width:0"><div class="small muted">"${esc(r.text)}"</div>
+      <select onchange="typed.rows[${i}].id=this.value;typedRefresh()">${r.alts.map(a=>`<option value="${a}" ${a===r.id?'selected':''}>${esc(foodById(a)[1])} — ${esc(foodById(a)[2])}</option>`).join('')}<option value="" ${!r.id?'selected':''}>❓ Tiada dalam senarai (isi sendiri)</option></select>
+      ${!r.id?`<div class="row" style="margin-top:6px;gap:6px"><input type="number" inputmode="numeric" placeholder="kcal" value="${r.k}" onchange="typed.rows[${i}].k=this.value;typedRefresh()" style="flex:1;padding:9px"><input type="number" inputmode="decimal" placeholder="protein g" value="${r.p}" onchange="typed.rows[${i}].p=this.value;typedRefresh()" style="flex:1;padding:9px"></div>`:''}</div>
+      <div style="text-align:right"><b>${Math.round(k)}</b><div class="small muted">kcal</div><div class="qty"><button onclick="typedQ(${i},-0.5)">−</button><b>${r.q}×</b><button onclick="typedQ(${i},0.5)">+</button></div></div></div>`; }).join('');
+  return `<div class="note" style="margin-top:14px"><b>Jumlah: ${Math.round(tot)} kcal · ${Math.round(pr)} g protein</b></div>
+   <div class="parsed">${rows}</div>
+   <div class="row" style="margin:6px 0 10px;gap:6px">${meals.map(m=>`<button class="sm ${T.meal===m?'pri':''}" onclick="typed.meal='${m}';typedRefresh()">${m}</button>`).join('')}</div>
+   <div class="row"><button class="pri" style="flex:1;justify-content:center" onclick="typedSave()">✅ Masuk log</button><button onclick="typed=null;render()">Batal</button></div>`; }
+function typedParse(){ const v=$('#typedIn').value.trim(); if(!v) return toast('Taip makanan dahulu'); const h=new Date().getHours();
+  typed={src:v,meal:h<11?'Sarapan':h<15?'Tengah hari':h<18?'Petang':'Malam',rows:parseFoods(v)}; if(!typed.rows.length) return toast('Tak faham — cuba pisahkan dengan koma');
+  render(); }
+function typedRefresh(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
+function typedQ(i,d){ typed.rows[i].q=Math.max(0.5,Math.round((typed.rows[i].q+d)*2)/2); typedRefresh(); }
+function typedSave(){ const L=(DB.food[foodDate]=DB.food[foodDate]||[]); let n=0;
+  for(const r of typed.rows){ const f=r.id&&foodById(r.id);
+    if(f) L.push({id:f[0],n:f[1],u:f[2],k:f[3],p:f[4],c:f[5],f:f[6],q:r.q,m:typed.meal});
+    else if(+r.k>0) L.push({n:r.text,u:'1 hidangan',k:+r.k,p:+r.p||0,c:0,f:0,q:r.q,m:typed.meal});
+    else continue; n++; }
+  if(!n) return toast('Isi kalori untuk makanan yang tiada dalam senarai'); typed=null; save(); toast(n+' makanan masuk log ✅'); render(); }
+function quickAdd(id){ const f=foodById(id), h=new Date().getHours(); const m=h<11?'Sarapan':h<15?'Tengah hari':h<18?'Petang':'Malam';
+  (DB.food[foodDate]=DB.food[foodDate]||[]).push({id:f[0],n:f[1],u:f[2],k:f[3],p:f[4],c:f[5],f:f[6],q:1,m}); save(); toast('+ '+f[1]); render(); }
+
+/* ---------- Snap makanan (AI, pilihan berbayar) ---------- */
 let snap=null; // {img, thumb, meal, note, res, mult[]}
-function snapCard(){ return `<div class="card"><div class="row"><button class="pri" style="flex:1;justify-content:center;padding:14px" onclick="snapPick()">📸 Snap makanan</button><label class="btn" style="flex:none;padding:14px">🖼️<input type="file" accept="image/*" style="display:none" onchange="snapFile(this)"></label></div>
+function snapCard(){ if(!DB.apiKey) return ''; return `<div class="card"><div class="row"><button class="pri" style="flex:1;justify-content:center;padding:14px" onclick="snapPick()">📸 Snap makanan</button><label class="btn" style="flex:none;padding:14px">🖼️<input type="file" accept="image/*" style="display:none" onchange="snapFile(this)"></label></div>
   <p class="tiny muted" style="margin:8px 0 0">Ambil gambar pinggan — AI kenal pasti makanan, anggar hidangan & kira kalori, protein, karbo, lemak. ${DB.apiKey?'':'<b class="warn">Masukkan API key di Tetapan dahulu.</b>'}</p>
   <input id="snapCam" type="file" accept="image/*" capture="environment" style="display:none" onchange="snapFile(this)"></div>`; }
 function snapPick(){ if(!DB.apiKey){ toast('Masukkan API key di tab Tetapan dahulu'); go('set'); return; } $('#snapCam').click(); }
@@ -841,6 +927,7 @@ function vProg(){
   const pct=(lost/p.startKg*100);
   const badges=[['🥉','Turun 1 kg',lost>=1],['🥈','Turun 3 kg',lost>=3],['🥇','Turun 5% berat',pct>=5],['🏅','Turun 10 kg',lost>=10],['💎','Turun 10% berat',pct>=10],['🔥','Timbang 7 hari berturut',weighStreak()>=7],['🏋️','10 sesi gym',DB.workouts.length>=10],['💪','50 sesi gym',DB.workouts.length>=50],['🎯','BMI < 25',b<25],['🏆','Capai sasaran',c.remain<=0]];
   return `
+  ${pageHead('Keputusan','Progres kau','Graf berat, analisis mingguan & pencapaian.')}
   <div class="card">
    <div class="row"><h2 style="margin:0">Graf berat</h2><div class="spacer"></div><div class="seg">${[[30,'30h'],[90,'90h'],[0,'Semua']].map(([v,n])=>`<button class="${chartRange===v?'on':''}" onclick="chartRange=${v};render()">${n}</button>`).join('')}</div></div>
    ${chart(T,p.goalKg)}
@@ -887,7 +974,7 @@ function weeklyTable(){
 function chart(T,goal){
   let pts=T; if(chartRange&&pts.length){ const from=addDays(today(),-chartRange); pts=pts.filter(x=>x.d>=from); }
   if(pts.length<2) return '<p class="muted small">Graf akan keluar selepas 2 hari timbang.</p>';
-  const W=640,H=230,L=36,R=10,Tp=10,B=24;
+  const W=360,H=220,L=30,R=6,Tp=10,B=22;
   const d0=pts[0].d, span=Math.max(1,dayDiff(d0,pts[pts.length-1].d));
   let lo=Math.min(...pts.map(p=>Math.min(p.kg,p.tr))), hi=Math.max(...pts.map(p=>Math.max(p.kg,p.tr)));
   const showGoal=goal>=lo-4; if(showGoal) lo=Math.min(lo,goal);
@@ -895,11 +982,11 @@ function chart(T,goal){
   const x=d=>L+(W-L-R)*dayDiff(d0,d)/span, y=v=>Tp+(H-Tp-B)*(hi-v)/(hi-lo);
   const step=Math.max(1,Math.ceil((hi-lo)/5)); let g='';
   for(let v=lo; v<=hi; v+=step) g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
-  const lbl=[pts[0],pts[Math.floor(pts.length/2)],pts[pts.length-1]].map(p=>`<text x="${x(p.d)}" y="${H-6}" text-anchor="middle">${fmtD(p.d)}</text>`).join('');
+  const lbl=[[pts[0],'start'],[pts[Math.floor(pts.length/2)],'middle'],[pts[pts.length-1],'end']].map(([p,a])=>`<text x="${x(p.d)}" y="${H-4}" text-anchor="${a}">${fmtD(p.d)}</text>`).join('');
   const dots=pts.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.kg)}" r="2.6" fill="var(--muted)" opacity=".55"/>`).join('');
   const line=pts.map((p,i)=>(i?'L':'M')+x(p.d).toFixed(1)+' '+y(p.tr).toFixed(1)).join(' ');
   const gl=showGoal?`<line x1="${L}" x2="${W-R}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--pos)" stroke-dasharray="5 4"/><text x="${W-R}" y="${y(goal)-4}" text-anchor="end" style="fill:var(--pos)">sasaran ${goal}</text>`:'';
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin-top:8px">${g}${gl}${dots}<path d="${line}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>${lbl}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin-top:8px">${g}${gl}${dots}<path d="${line}" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linejoin="round"/>${lbl}</svg>`;
 }
 function addWeightAt(){ const d=$('#wd').value, v=parseFloat($('#wk').value); if(!d||!v||v<30||v>300) return toast('Isi tarikh & berat'); if(d>today()) return toast('Tarikh tak boleh masa depan');
   DB.weights=DB.weights.filter(w=>w.d!==d); DB.weights.push({d,kg:r1(v)}); save(); toast('Disimpan'); render(); }
@@ -911,7 +998,7 @@ function delMeas(i){ if(!confirm('Padam ukuran ini?')) return; DB.meas.splice(i,
 /* ---------- Panduan ---------- */
 function vGuide(){
   const c=calc(), p=DB.profile;
-  return `<div class="card"><h2>📊 Pelan kau dikira macam ni</h2>
+  return `${pageHead('Belajar','Panduan','Kenapa pelan kau macam ni & cara buat dengan betul.')}<div class="card"><h2>📊 Pelan kau dikira macam ni</h2>
    <table>
     <tr><td>BMR (tenaga asas badan rehat)</td><td class="r">${c.bmr} kcal</td></tr>
     <tr><td>TDEE (jumlah bakar sehari, termasuk gym ${p.gymDays}x)</td><td class="r">${c.tdee} kcal</td></tr>
@@ -941,12 +1028,12 @@ function vGuide(){
 
 /* ---------- Tetapan ---------- */
 function vSet(){
-  return profileForm(false)+`
-  <div class="card"><h2>📸 AI snap makanan</h2>
+  return pageHead('Tetapan','Profil & data','')+profileForm(false)+`
+  <details class="card" style="padding:16px 18px"><summary>📸 Snap gambar makanan dengan AI (pilihan, berbayar)</summary><div style="margin-top:10px">
    <p class="small muted" style="margin-top:0">Masukkan API key Anthropic (Claude) kau sendiri. Key disimpan dalam phone ini sahaja dan dihantar terus ke Anthropic semasa analisa gambar. Dapatkan key di <b>console.anthropic.com</b> → API Keys. Setiap analisa dikenakan caj kecil pada akaun kau.</p>
    <label class="f">API key<input id="apiKey" type="password" autocomplete="off" value="${esc(DB.apiKey||'')}" placeholder="sk-ant-..."></label>
    <div class="row"><button class="pri sm" onclick="saveKey()">Simpan</button><button class="sm" onclick="testKey()">Uji key</button>${DB.apiKey?'<button class="sm danger" onclick="DB.apiKey=\'\';save();render()">Padam key</button>':''}</div>
-  </div>
+  </div></details>
   <div class="card"><h2>🔊 Suara jurulatih</h2><div class="check" onclick="DB.voiceOn=!voiceOn();save();render()" style="cursor:pointer"><span style="flex:1">Suara tutorial, kiraan rep, rehat & kardio</span><span class="tog ${voiceOn()?'on':''}"><i></i></span></div>
    <button class="sm" style="margin-top:8px" onclick="say(['c-mula','n-1','n-2','n-3'])">▶ Uji suara</button></div>
   <div class="card"><h2>💾 Data & backup</h2>
