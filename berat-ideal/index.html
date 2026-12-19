@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Berat Ideal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Berat Ideal</title>
+<style>
+:root{
+  --bg:#f2f6f5; --card:#fff; --ink:#13201d; --muted:#5b6b67; --line:#dce5e2;
+  --brand:#0f766e; --brand-ink:#fff; --brand-soft:#e0f2ef; --chip:#edf2f1;
+  --pos:#15803d; --neg:#c0392b; --warn:#b26a00; --accent:#7c3aed;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1312; --card:#151f1d; --ink:#e4eeeb; --muted:#94a7a2; --line:#24332f;
+    --brand:#2dd4bf; --brand-ink:#04211d; --brand-soft:#123a35; --chip:#1b2826;
+    --pos:#4fd18b; --neg:#ff7b6b; --warn:#f0b04a; --accent:#a78bfa; --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink);padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px}
+header h1{font-size:17px;margin:0;flex:1}
+header small{opacity:.85}
+nav.tabs{position:sticky;top:calc(46px + env(safe-area-inset-top));z-index:4;display:flex;gap:2px;padding:8px 10px;overflow-x:auto;scrollbar-width:none;background:var(--card);border-bottom:1px solid var(--line)}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:transparent;border:0;color:var(--muted);padding:8px 6px;border-radius:8px;white-space:nowrap;flex:1 0 auto;justify-content:center;font-size:13px}
+nav.tabs button.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:16px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:12px 0 6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+.pos{color:var(--pos)} .neg{color:var(--neg)} .warn{color:var(--warn)}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.pri{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+button.ghost{background:transparent}
+button.sm{padding:5px 9px;font-size:13px}
+button.danger{color:var(--neg)}
+button:disabled{opacity:.5}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+label.f{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+label.f>input,label.f>select,label.f>textarea{margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--chip);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--muted)}
+.big{font-size:34px;font-weight:700;line-height:1.1}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.bar.over>i{background:var(--neg)}
+.chip{display:inline-block;background:var(--chip);border-radius:99px;padding:3px 10px;font-size:12px;color:var(--muted)}
+.chip.on{background:var(--brand-soft);color:var(--brand)}
+.list>div{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.list>div:last-child{border-bottom:0}
+.check{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:14px}
+.tick.on{background:var(--pos);border-color:var(--pos);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500}
+td.r,th.r{text-align:right}
+.ex{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.ex .sets{display:grid;grid-template-columns:28px 1fr 1fr 44px;gap:6px;align-items:center;margin-top:8px}
+.ex .sets input{padding:7px 8px;text-align:center}
+.ex .sets .ok{padding:6px 0;justify-content:center}
+.ex .sets .ok.on{background:var(--pos);color:#fff;border-color:var(--pos)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:600}
+details p,details li{color:var(--ink)}
+.note{background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14px}
+.alert{background:#fff4e0;color:#6b4200;border-radius:12px;padding:10px 12px;font-size:14px}
+@media (prefers-color-scheme: dark){.alert{background:#3a2a0d;color:#f6d79a}}
+svg text{fill:var(--muted);font-size:11px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:50;font-size:14px;max-width:90vw}
+.seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:5px 10px;font-size:13px}
+.seg button.on{background:var(--card);box-shadow:var(--shadow);font-weight:600}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.days label{display:flex;align-items:center;gap:4px;background:var(--chip);border-radius:8px;padding:6px 8px;color:var(--ink)}
+.food-res{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+.food-res>div{padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:8px}
+.food-res>div:last-child{border-bottom:0}
+.food-res>div:hover{background:var(--chip)}
+.badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:31%;min-width:90px;background:var(--chip);border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;opacity:.45}
+.badge.on{opacity:1;background:var(--brand-soft)}
+.badge b{font-size:22px}
+.media{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:3/2}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media img.b{opacity:0}
+.media.loop img.b{animation:fx 3.4s infinite ease-in-out}
+@keyframes fx{0%,30%{opacity:0}45%,80%{opacity:1}95%,100%{opacity:0}}
+.media.manual img.b{transition:opacity 1.6s ease-in-out}
+.media.manual img.b.on{opacity:1}
+#cmed.media.manual img.b{transition:opacity .25s}
+.media.sm{aspect-ratio:16/7}
+.thumbx{width:54px;height:40px;border-radius:8px;object-fit:cover;flex:none;background:var(--chip)}
+.ovw{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.ovh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;background:var(--brand);color:var(--brand-ink);padding:10px 10px;padding-top:max(10px,env(safe-area-inset-top))}
+.ovh button{color:inherit;border:0;background:transparent}
+.ovb{max-width:760px;margin:0 auto;padding:14px}
+body.noscroll{overflow:hidden}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.steps li:last-child{border:0}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:12px;font-weight:700}
+.steps li.on{color:var(--brand);font-weight:600}.steps li.on::before{background:var(--brand);color:var(--brand-ink)}
+.mist>div{display:flex;gap:8px;font-size:14px;padding:4px 0}
+.cnt{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:14px;padding:6px 14px;text-align:center}
+.cnt b{display:block;font-size:54px;line-height:1}.cnt span{font-size:12px;opacity:.8}
+.cuebar{margin-top:10px;background:var(--brand-soft);color:var(--brand);border-radius:12px;padding:12px;text-align:center;font-size:20px;font-weight:700}
+.restbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.restbar b{flex:1;font-size:24px;text-align:center}.restbar button{background:transparent;color:inherit;border-color:currentColor}
+.tl{position:relative;display:flex;gap:2px;margin-top:12px;height:12px}.tl i{border-radius:3px;opacity:.85}
+.tl s{position:absolute;top:-4px;width:3px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-1px)}
+.tog{width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;flex:none}
+.tog i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.tog.on{background:var(--brand)}.tog.on i{left:21px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.grid4 .stat{padding:8px 4px;text-align:center}.grid4 .stat b{font-size:17px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px}.qty b{padding:0 8px;font-size:13px}.qty button{border:0;border-radius:0;padding:5px 10px}
+.conf{display:inline-block;font-size:11px;border-radius:99px;padding:1px 7px;margin-top:3px}.conf.tinggi{background:#dcfce7;color:#166534}.conf.sederhana{background:#fef3c7;color:#92400e}.conf.rendah{background:#fee2e2;color:#991b1b}
+.scanl{position:absolute;left:0;right:0;height:3px;background:#2dd4bf;box-shadow:0 0 16px #2dd4bf;animation:scan 2s infinite ease-in-out}
+@keyframes scan{0%{top:5%}50%{top:92%}100%{top:5%}}
+.bar i.indet{width:40%;animation:ind 1.3s infinite ease-in-out}@keyframes ind{0%{margin-left:-40%}100%{margin-left:100%}}
+</style>
+</head>
+<body>
+<header><h1>⚖️ Berat Ideal</h1><small id="hdr"></small></header>
+<nav class="tabs" id="tabs"></nav>
+<main id="app"></main>
+<div id="ov"></div>
+<audio id="voice" preload="auto"></audio>
+<script src="data.js"></script>
+<script>
+/* ================= DATA ================= */
+const APP_VERSION='1.1.0';
+const KEY='berat-ideal-v1';
+let DB=load();
+function load(){ let d; try{ d=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ d={}; }
+  return Object.assign({profile:null,weights:[],meas:[],food:{},workouts:[],daily:{},kcalAdj:0,draft:null,customFoods:[]},d); }
+function save(){ localStorage.setItem(KEY,JSON.stringify(DB)); }
+
+const iso=d=>{ const z=new Date(d.getTime()-d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{ const d=new Date(s+'T12:00:00'); d.setDate(d.getDate()+n); return iso(d); };
+const dayDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000);
+const fmtD=s=>{ const d=new Date(s+'T12:00:00'); return d.toLocaleDateString('ms-MY',{day:'numeric',month:'short'}); };
+const fmtDL=s=>{ const d=new Date(s+'T12:00:00'); return d.toLocaleDateString('ms-MY',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); };
+const r1=n=>Math.round(n*10)/10;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+function toast(m){ const t=document.createElement('div'); t.className='toast'; t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
+const HARI=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
+
+/* ================= MAKANAN (anggaran per hidangan) =================
+ [id, nama, unit, kcal, protein, karbo, lemak] */
+const FOODS=[
+ ['nasi','Nasi putih','1 senduk (100g)',130,2.5,28,0.3],
+ ['nasip','Nasi putih','1 pinggan penuh (200g)',260,5,57,0.5],
+ ['nasib','Nasi perang','1 senduk (100g)',112,2.6,23,0.9],
+ ['nlemak','Nasi lemak biasa (sambal, telur, ikan bilis)','1 bungkus',400,11,50,17],
+ ['nlemaka','Nasi lemak ayam goreng','1 pinggan',750,30,70,38],
+ ['ngoreng','Nasi goreng kampung','1 pinggan',640,18,80,26],
+ ['nayam','Nasi ayam (dada, buang kulit, sup)','1 pinggan',550,35,65,14],
+ ['nkandar','Nasi kandar (ayam + kuah campur)','1 pinggan',800,32,85,35],
+ ['nberiani','Nasi beriani ayam','1 pinggan',700,30,85,25],
+ ['nkerabu','Nasi kerabu + ikan','1 pinggan',520,25,75,13],
+ ['bubur','Bubur nasi ayam','1 mangkuk',250,15,35,5],
+ ['mgoreng','Mee goreng mamak','1 pinggan',660,18,80,28],
+ ['msup','Mee sup ayam','1 mangkuk',350,18,45,10],
+ ['ktsup','Kuey teow sup','1 mangkuk',300,15,45,6],
+ ['ckt','Char kuey teow','1 pinggan',740,22,76,38],
+ ['laksa','Laksa','1 mangkuk',430,20,60,12],
+ ['bihun','Bihun goreng','1 pinggan',450,12,65,15],
+ ['maggig','Maggi goreng','1 pinggan',550,14,65,25],
+ ['maggis','Maggi kari (sup)','1 bungkus',380,8,52,16],
+ ['rcanai','Roti canai kosong','1 keping',300,6,40,12],
+ ['rtelur','Roti telur','1 keping',380,12,40,19],
+ ['thosai','Thosai','1 keping',170,4,30,4],
+ ['chapati','Capati','1 keping',120,3,18,4],
+ ['dalca','Kuah dhal / dalca','1 senduk',100,5,12,4],
+ ['rgandum','Roti gandum penuh','1 keping',70,3.5,12,1],
+ ['rputih','Roti putih','1 keping',75,2.5,14,1],
+ ['oat','Oat','40g (4 sudu besar)',150,5,27,3],
+ ['keledek','Ubi keledek rebus','150g (1 biji sederhana)',130,2,30,0.2],
+ ['kentang','Kentang rebus','150g',130,3,30,0.2],
+ ['jagung','Jagung rebus','1 tongkol',120,4,27,1.5],
+ ['ayamd','Dada ayam bakar / air fryer','100g (1 tapak tangan)',165,31,0,3.6],
+ ['ayamg','Ayam goreng berempah','1 ketul',290,22,10,18],
+ ['ayamk','Ayam goreng (buang kulit)','1 ketul',200,24,5,9],
+ ['kari','Kari ayam + kuah','1 ketul',300,22,8,20],
+ ['daging','Daging lembu tanpa lemak','100g',190,26,0,9],
+ ['rendang','Rendang daging','1 senduk (100g)',250,20,6,17],
+ ['ikanb','Ikan kembung bakar','1 ekor',180,25,0,8],
+ ['ikang','Ikan goreng','1 ekor',250,22,5,15],
+ ['ikans','Ikan masak asam / gulai (tanpa santan)','1 ketul + kuah',170,22,6,6],
+ ['tuna','Tuna tin (dalam air)','1 tin (~100g)',110,25,0,1],
+ ['sardin','Sardin tin','1/2 tin',150,17,2,8],
+ ['udang','Udang rebus / bakar','100g',100,24,0,0.5],
+ ['telur','Telur rebus','1 biji',75,6.3,0.5,5],
+ ['telurd','Telur dadar / mata','1 biji',110,6.5,0.5,9],
+ ['putih','Putih telur','1 biji',17,3.6,0.2,0],
+ ['tempe','Tempe (air fryer / rebus)','100g',190,19,9,11],
+ ['tempeg','Tempe goreng','100g',250,18,10,16],
+ ['tauhu','Tauhu','100g',80,8,2,5],
+ ['sayur','Sayur campur goreng','1 senduk',80,2,6,5],
+ ['sayurr','Sayur rebus / sup sayur','1 senduk',35,2,6,0.3],
+ ['ulam','Ulam-ulaman','1 genggam',15,1,3,0],
+ ['sambal','Sambal','1 sudu besar',60,1,5,4],
+ ['susul','Susu rendah lemak','250ml',110,8.5,12,2.5],
+ ['susuf','Susu full cream','250ml',160,8,12,9],
+ ['soya','Susu soya kurang manis','250ml',100,7,8,4],
+ ['yogurt','Yogurt Greek tanpa gula','150g',110,15,6,3],
+ ['whey','Whey protein','1 skop (30g)',120,24,3,1.5],
+ ['keju','Keju slice','1 keping',60,3.5,1,5],
+ ['badam','Kacang badam','20g (1 genggam kecil)',115,4,4,10],
+ ['kacangt','Kacang tanah','20g',115,5,3,10],
+ ['pisang','Pisang','1 biji',105,1.3,27,0.4],
+ ['epal','Epal','1 biji',95,0.5,25,0.3],
+ ['betik','Betik','1 potong',60,1,15,0.2],
+ ['tembikai','Tembikai','1 potong',50,1,12,0.2],
+ ['oren','Oren','1 biji',60,1,15,0.2],
+ ['kurma','Kurma','3 biji',70,0.6,18,0],
+ ['tehtarik','Teh tarik','1 gelas',150,3,25,4],
+ ['kopisusu','Kopi susu / Nescafe tarik','1 gelas',140,3,22,4],
+ ['milo','Milo ais','1 gelas',220,5,38,5],
+ ['sirap','Air sirap / sirap bandung','1 gelas',150,0,38,0],
+ ['tehol','Teh O ais limau kurang manis','1 gelas',60,0,15,0],
+ ['kosong','Teh O / Kopi O kosong','1 gelas',5,0,1,0],
+ ['tehok','Teh O / Kopi O manis','1 gelas',90,0,22,0],
+ ['kelapa','Air kelapa','1 gelas',50,0.5,12,0],
+ ['soft','Air berkarbonat (tin)','1 tin 325ml',140,0,35,0],
+ ['karipap','Karipap','1 biji',130,2,15,7],
+ ['gpisang','Goreng pisang','1 keping',150,1,20,8],
+ ['serimuka','Kuih seri muka','1 potong',180,3,32,5],
+ ['donut','Donut gula','1 biji',250,4,30,13],
+ ['biskut','Biskut kering (marie/cream cracker)','3 keping',100,2,16,3],
+ ['burger','Burger daging biasa','1 biji',350,15,35,17],
+ ['pizza','Pizza','1 slice',285,12,36,10],
+ ['satay','Satay ayam','5 cucuk + kuah',300,25,12,17],
+ ['coklat','Coklat','1 bar kecil (40g)',210,3,24,12],
+ ['aiskrim','Aiskrim','1 skop',140,2,16,7]
+];
+const FMAP={}; FOODS.forEach(f=>FMAP[f[0]]=f);
+function allFoods(){ return FOODS.concat((DB.customFoods||[]).map(c=>[c.id,c.n,c.u,c.k,c.p,c.c,c.f])); }
+function foodById(id){ return FMAP[id]||allFoods().find(f=>f[0]===id); }
+
+/* Menu contoh (~1800 kcal). s=1 bermaksud kuantiti boleh diskala ikut sasaran kalori */
+const MENUS=[
+ {n:'Menu A — Masak di rumah',meals:[
+  ['Sarapan',[['oat',1,1],['susul',1,0],['pisang',1,0],['telur',2,1]]],
+  ['Tengah hari',[['nasi',1.5,1],['ayamd',1.5,1],['sayur',1,0],['ulam',1,0]]],
+  ['Petang',[['yogurt',1,0],['badam',1,0]]],
+  ['Malam',[['nasi',1,1],['ikanb',1,1],['sayurr',1,0],['tauhu',1,0]]]]},
+ {n:'Menu B — Kerja / makan di kedai',meals:[
+  ['Sarapan',[['rgandum',2,1],['telur',2,1],['kosong',1,0]]],
+  ['Tengah hari (nasi campur)',[['nasi',1.5,1],['ayamk',1,1],['sayur',2,0],['tehol',1,0]]],
+  ['Petang / lepas gym',[['whey',1,0],['pisang',1,0]]],
+  ['Malam',[['msup',1,1],['telur',1,0],['epal',1,0]]]]},
+ {n:'Menu C — Mamak / pantas',meals:[
+  ['Sarapan',[['thosai',1,1],['dalca',1,0],['telur',2,0],['kosong',1,0]]],
+  ['Tengah hari',[['nayam',1,1],['sayurr',1,0]]],
+  ['Petang',[['susul',1,0],['badam',1,0]]],
+  ['Malam',[['ayamd',1.5,1],['keledek',1,1],['sayur',1,0]]]]}
+];
+
+/* ================= LATIHAN GYM ================= */
+// [exId, set, rep]
+const PLANS={
+ 3:{n:'Full Body 3 hari',why:'Setiap otot dilatih 3x seminggu — paling efisien untuk bakar lemak & kekal otot dengan 3 sesi.',s:[
+  {id:'A',n:'Full Body A',ex:[['squat',3,'6-10'],['bench',3,'6-10'],['latpd',3,'8-12'],['rdl',3,'8-10'],['lateral',2,'12-15'],['plank',3,'30-45']]},
+  {id:'B',n:'Full Body B',ex:[['legpress',3,'10-12'],['ohp',3,'8-10'],['row',3,'8-12'],['hipthrust',3,'8-12'],['incdb',2,'10-12'],['curl',2,'10-15'],['pushdown',2,'10-15']]},
+  {id:'C',n:'Full Body C',ex:[['lunge',3,'10-12'],['incdb',3,'8-12'],['dbrow',3,'10-12'],['legcurl',3,'10-15'],['facepull',2,'15-20'],['kneeraise',3,'10-15']]}]},
+ 4:{n:'Upper / Lower 4 hari',why:'Atas & bawah badan masing-masing 2x seminggu. Lebih volume setiap otot, masa pulih cukup.',s:[
+  {id:'UA',n:'Upper A (Atas)',ex:[['bench',4,'6-8'],['row',4,'8-10'],['ohp',3,'8-10'],['latpd',3,'10-12'],['lateral',3,'12-15'],['pushdown',2,'10-15']]},
+  {id:'LA',n:'Lower A (Bawah)',ex:[['squat',4,'6-8'],['rdl',3,'8-10'],['legcurl',3,'10-12'],['calf',3,'12-15'],['plank',3,'30-45']]},
+  {id:'UB',n:'Upper B (Atas)',ex:[['incdb',4,'8-10'],['dbrow',4,'10-12'],['pullup',3,'6-10'],['chestfly',3,'12-15'],['curl',3,'10-12'],['facepull',2,'15-20']]},
+  {id:'LB',n:'Lower B (Bawah)',ex:[['legpress',4,'10-12'],['hipthrust',3,'8-12'],['lunge',3,'10-12'],['legext',3,'12-15'],['kneeraise',3,'10-15']]}]},
+ 5:{n:'Upper / Lower / Push / Pull / Legs 5 hari',why:'Gabungan kekuatan (Upper/Lower) dan isipadu (Push/Pull/Legs). Untuk yang konsisten 5 hari.',s:[
+  {id:'U',n:'Upper (Kekuatan)',ex:[['bench',4,'5-8'],['row',4,'6-8'],['ohp',3,'6-8'],['latpd',3,'8-10'],['curl',2,'10-12'],['pushdown',2,'10-12']]},
+  {id:'L',n:'Lower (Kekuatan)',ex:[['squat',4,'5-8'],['rdl',3,'6-8'],['legext',3,'10-12'],['calf',3,'10-15'],['plank',3,'30-60']]},
+  {id:'PU',n:'Push (Tolak)',ex:[['incdb',4,'8-12'],['ohp',3,'10-12'],['chestfly',3,'12-15'],['lateral',4,'12-20'],['pushdown',3,'12-15']]},
+  {id:'PL',n:'Pull (Tarik)',ex:[['pullup',4,'6-10'],['dbrow',3,'10-12'],['row',3,'10-12'],['facepull',3,'15-20'],['curl',3,'10-15']]},
+  {id:'LG',n:'Legs (Kaki)',ex:[['legpress',4,'10-15'],['hipthrust',4,'8-12'],['lunge',3,'10-12'],['legcurl',3,'12-15'],['kneeraise',3,'12-15']]}]}
+};
+function exSets(base,p){ return p.level==='pemula'?Math.max(2,base-1):base; }
+
+/* ================= KIRAAN ================= */
+const ACT={duduk:{n:'Kerja duduk (pejabat, < 5k langkah)',v:1.2},ringan:{n:'Sedikit bergerak (5–8k langkah)',v:1.3},aktif:{n:'Aktif / kerja lasak (> 8k langkah)',v:1.42}};
+function sortedW(){ return DB.weights.slice().sort((a,b)=>a.d<b.d?-1:1); }
+function trendSeries(){ // purata bergerak 7 hari
+  const w=sortedW();
+  return w.map(x=>{ const from=addDays(x.d,-6); const win=w.filter(y=>y.d>=from&&y.d<=x.d); return {d:x.d,kg:x.kg,tr:win.reduce((s,y)=>s+y.kg,0)/win.length}; });
+}
+function curW(){ const t=trendSeries(); return t.length?t[t.length-1].tr:(DB.profile?.startKg||0); }
+function lastW(){ const w=sortedW(); return w.length?w[w.length-1]:null; }
+function ageOf(p){ return p.age||30; }
+function idealRange(h){ const m=h/100; return {lo:r1(18.5*m*m),hi:r1(22.9*m*m),mid:r1(22*m*m)}; }
+function bmi(kg,h){ const m=h/100; return kg/(m*m); }
+function bmiCat(b){ return b<18.5?'Kurang berat':b<23?'Normal (Asia)':b<27.5?'Berlebihan berat':'Obes'; }
+function calc(){
+  const p=DB.profile; const kg=curW();
+  const bmr=10*kg+6.25*p.height-5*ageOf(p)+(p.sex==='L'?5:-161);
+  const mult=(ACT[p.act]?.v||1.2)+0.035*(+p.gymDays||3);
+  const tdee=bmr*mult;
+  let deficit=p.pace*7700/7;
+  deficit=Math.min(deficit,tdee*0.25); // jangan lebih 25%
+  const floor=p.sex==='L'?1500:1200;
+  let kcal=Math.max(tdee-deficit,floor)+(DB.kcalAdj||0);
+  kcal=Math.max(kcal,floor); kcal=Math.round(kcal/10)*10;
+  const goal=p.goalKg;
+  const protein=Math.round(Math.min(2.0*goal,2.2*kg));
+  const fat=Math.round(Math.max(kcal*0.25/9,0.6*goal));
+  const carb=Math.max(50,Math.round((kcal-protein*4-fat*9)/4));
+  const water=r1(kg*0.035+((+p.gymDays||3)>0?0.5:0));
+  const realDef=tdee-kcal; const wkLoss=realDef*7/7700;
+  const remain=Math.max(0,kg-goal);
+  const weeks=wkLoss>0?remain/wkLoss:Infinity;
+  return {kg,bmr:Math.round(bmr),tdee:Math.round(tdee),kcal,protein,fat,carb,water,floor,wkLoss,weeks,remain,steps:p.act==='aktif'?10000:8000};
+}
+function regression(days=21){ // kadar turun kg/minggu ikut data
+  const w=sortedW(); if(w.length<4) return null;
+  const end=w[w.length-1].d; const from=addDays(end,-(days-1));
+  const pts=w.filter(x=>x.d>=from); if(pts.length<4) return null;
+  const span=dayDiff(pts[0].d,end); if(span<6) return null;
+  const xs=pts.map(x=>dayDiff(pts[0].d,x.d)), ys=pts.map(x=>x.kg);
+  const n=xs.length, mx=xs.reduce((a,b)=>a+b)/n, my=ys.reduce((a,b)=>a+b)/n;
+  let num=0,den=0; xs.forEach((x,i)=>{num+=(x-mx)*(ys[i]-my);den+=(x-mx)**2;});
+  const slope=den?num/den:0; return {perWeek:-slope*7,span,n};
+}
+function dayLog(d){ return DB.daily[d]||(DB.daily[d]={water:0,steps:'',sleep:'',cardio:false}); }
+function foodTotals(d){ const L=DB.food[d]||[]; const t={k:0,p:0,c:0,f:0}; L.forEach(x=>{t.k+=x.k*x.q;t.p+=x.p*x.q;t.c+=x.c*x.q;t.f+=x.f*x.q;}); return t; }
+function weighStreak(){ const set=new Set(DB.weights.map(w=>w.d)); let d=today(), n=0; if(!set.has(d)) d=addDays(d,-1); while(set.has(d)){n++; d=addDays(d,-1);} return n; }
+function workedOut(d){ return DB.workouts.some(w=>w.d===d); }
+function isGymDay(d){ const wd=new Date(d+'T12:00:00').getDay(); return (DB.profile.days||[]).includes(wd); }
+function plan(){ return PLANS[DB.profile.gymDays]||PLANS[3]; }
+function nextSession(){ const P=plan(); const done=DB.workouts.filter(w=>P.s.some(s=>s.id===w.sid)); if(!done.length) return P.s[0];
+  const last=done[done.length-1]; const i=P.s.findIndex(s=>s.id===last.sid); return P.s[(i+1)%P.s.length]; }
+
+/* ================= UI ================= */
+const TABS=[['home','🏠 Hari Ini'],['food','🍽️ Makan'],['gym','🏋️ Gym'],['prog','📈 Progres'],['guide','📘 Panduan'],['set','⚙️ Tetapan']];
+let tab='home', foodDate=today(), chartRange=90;
+function nav(){ $('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${n}</button>`).join(''); }
+function go(t){ tab=t; render(); window.scrollTo(0,0); }
+function render(){
+  if(!DB.profile){ $('#tabs').style.display='none'; $('#hdr').textContent=''; $('#app').innerHTML=profileForm(true); return; }
+  $('#tabs').style.display=''; nav();
+  const c=calc(); $('#hdr').textContent=r1(c.kg)+' kg → '+DB.profile.goalKg+' kg';
+  $('#app').innerHTML=({home:vHome,food:vFood,gym:vGym,prog:vProg,guide:vGuide,set:vSet}[tab])();
+}
+
+/* ---------- Profil ---------- */
+function profileForm(first){
+  const p=DB.profile||{sex:'L',age:'',height:'',startKg:'',goalKg:'',act:'duduk',gymDays:4,pace:0.5,level:'pemula',days:[1,2,4,5],name:''};
+  return `${first?`<div class="card"><h2>Selamat datang 👋</h2><p class="muted small">Isi maklumat ni sekali sahaja. App akan kira kalori, protein, pelan makan &amp; pelan gym yang sesuai, dan jejak progres kau setiap hari sampai capai berat ideal.</p></div>`:''}
+  <div class="card"><h2>${first?'Maklumat diri':'Edit profil'}</h2>
+  <label class="f">Nama (pilihan)<input id="p_name" value="${esc(p.name)}" placeholder="cth: Lukman"></label>
+  <div class="grid2">
+   <label class="f">Jantina<select id="p_sex"><option value="L" ${p.sex==='L'?'selected':''}>Lelaki</option><option value="P" ${p.sex==='P'?'selected':''}>Perempuan</option></select></label>
+   <label class="f">Umur<input id="p_age" type="number" inputmode="numeric" value="${p.age}" placeholder="tahun"></label>
+   <label class="f">Tinggi (cm)<input id="p_h" type="number" inputmode="decimal" value="${p.height}" oninput="suggestGoal()" placeholder="cth: 170"></label>
+   <label class="f">Berat sekarang (kg)<input id="p_w" type="number" step="0.1" inputmode="decimal" value="${p.startKg}" oninput="suggestGoal()" placeholder="cth: 88"></label>
+  </div>
+  <label class="f">Berat sasaran (kg)<input id="p_goal" type="number" step="0.1" inputmode="decimal" value="${p.goalKg}"></label>
+  <div id="goalHint" class="tiny muted" style="margin:-6px 0 10px"></div>
+  <label class="f">Aktiviti harian (selain gym)<select id="p_act">${Object.entries(ACT).map(([k,v])=>`<option value="${k}" ${p.act===k?'selected':''}>${v.n}</option>`).join('')}</select></label>
+  <div class="grid2">
+   <label class="f">Gym seminggu<select id="p_gd" onchange="syncDays()">${[3,4,5].map(n=>`<option value="${n}" ${+p.gymDays===n?'selected':''}>${n} hari</option>`).join('')}</select></label>
+   <label class="f">Tahap gym<select id="p_lv"><option value="pemula" ${p.level==='pemula'?'selected':''}>Pemula (&lt; 6 bulan)</option><option value="sederhana" ${p.level==='sederhana'?'selected':''}>Sederhana / berpengalaman</option></select></label>
+  </div>
+  <label class="f">Hari gym<div class="days" id="p_days">${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" value="${d}" ${(p.days||[]).includes(d)?'checked':''}>${HARI[d]}</label>`).join('')}</div></label>
+  <label class="f">Kelajuan turun berat<select id="p_pace">
+   ${[[0.25,'0.25 kg/minggu — santai, paling mudah kekal'],[0.5,'0.5 kg/minggu — disyorkan'],[0.75,'0.75 kg/minggu — agresif'],[1,'1 kg/minggu — sangat agresif (BMI tinggi sahaja)']].map(([v,n])=>`<option value="${v}" ${+p.pace===v?'selected':''}>${n}</option>`).join('')}</select></label>
+  <button class="pri" onclick="saveProfile(${first})" style="width:100%;justify-content:center">${first?'Mula 🚀':'Simpan'}</button>
+  ${first?`<p class="tiny muted" style="margin-top:12px">⚠️ App ini panduan umum, bukan nasihat perubatan. Jika ada masalah kesihatan (darah tinggi, kencing manis, jantung, hamil), dapatkan nasihat doktor dahulu.</p>`:''}
+  </div>`;
+}
+function suggestGoal(){ const h=+$('#p_h').value; const el=$('#goalHint'); if(!h||h<120){el.textContent='';return;}
+  const r=idealRange(h); el.innerHTML=`Julat berat sihat (BMI Asia 18.5–22.9) untuk ${h} cm: <b>${r.lo}–${r.hi} kg</b>. Cadangan sasaran: <b>${r.hi} kg</b> dahulu, kemudian boleh turun lagi ke ~${r.mid} kg. <a href="#" onclick="$('#p_goal').value=${r.hi};return false">Guna ${r.hi} kg</a>`; }
+function syncDays(){ const n=+$('#p_gd').value; const pre={3:[1,3,5],4:[1,2,4,5],5:[1,2,3,4,5]}[n]; document.querySelectorAll('#p_days input').forEach(i=>i.checked=pre.includes(+i.value)); }
+function saveProfile(first){
+  const v=id=>$(id).value;
+  const p={name:v('#p_name').trim(),sex:v('#p_sex'),age:+v('#p_age'),height:+v('#p_h'),startKg:+v('#p_w'),goalKg:+v('#p_goal'),act:v('#p_act'),gymDays:+v('#p_gd'),level:v('#p_lv'),pace:+v('#p_pace'),
+    days:[...document.querySelectorAll('#p_days input:checked')].map(i=>+i.value)};
+  if(!p.age||p.age<14||p.age>90) return toast('Isi umur yang betul');
+  if(!p.height||p.height<120||p.height>230) return toast('Isi tinggi dalam cm');
+  if(!p.startKg||p.startKg<35||p.startKg>300) return toast('Isi berat sekarang');
+  if(!p.goalKg||p.goalKg>=p.startKg) return toast('Berat sasaran mesti kurang dari berat sekarang');
+  if(bmi(p.goalKg,p.height)<18.5) return toast('Sasaran terlalu rendah (BMI < 18.5)');
+  if(p.pace>=1 && bmi(p.startKg,p.height)<30) p.pace=0.75;
+  const old=DB.profile; p.startDate=old?.startDate||today();
+  if(old && old.startKg) p.startKg=old.startKg; // berat mula kekal
+  DB.profile=p;
+  if(first){ DB.weights=[{d:today(),kg:+v('#p_w')}]; }
+  save(); toast(first?'Pelan siap! 💪':'Profil disimpan'); tab='home'; render();
+}
+
+/* ---------- Hari Ini ---------- */
+function vHome(){
+  const p=DB.profile, c=calc(), t=today(), L=dayLog(t), ft=foodTotals(t), lw=lastW();
+  const weighed=lw&&lw.d===t;
+  const lost=p.startKg-c.kg, total=p.startKg-p.goalKg, pct=Math.max(0,Math.min(100,lost/total*100));
+  const gymToday=isGymDay(t), done=workedOut(t), ns=nextSession();
+  const items=[
+   [weighed,'Timbang berat pagi',weighed?lw.kg+' kg':'Belum'],
+   [ft.p>=c.protein*0.9,'Capai protein',Math.round(ft.p)+' / '+c.protein+' g'],
+   [ft.k>0&&ft.k<=c.kcal+100,'Kalori dalam sasaran',Math.round(ft.k)+' / '+c.kcal+' kcal'],
+   [L.water*0.25>=c.water,'Minum air',r1(L.water*0.25)+' / '+c.water+' L'],
+   [+L.steps>=c.steps,'Langkah',(L.steps||0)+' / '+c.steps],
+   [+L.sleep>=7,'Tidur ≥ 7 jam',(L.sleep||'-')+' jam'],
+   [gymToday?done:(done||L.cardio),gymToday?'Sesi gym':'Rehat aktif (jalan / cardio ringan)',done?'Selesai':(gymToday?ns.n:'')]
+  ];
+  const score=items.filter(i=>i[0]).length;
+  setTimeout(dailyCheckToast,0);
+  return `
+  <div class="card">
+   <div class="row"><div><div class="muted small">${fmtDL(t)}</div><h2 style="margin:2px 0 0">Hai${p.name?' '+esc(p.name):''} 👋</h2></div><div class="spacer"></div><span class="chip on">🔥 Streak timbang: ${weighStreak()} hari</span></div>
+  </div>
+  <div class="card">
+   <h2>⚖️ Timbang hari ini</h2>
+   <div class="row"><input id="wIn" type="number" step="0.1" inputmode="decimal" placeholder="Berat (kg)" value="${weighed?lw.kg:''}" style="flex:1;font-size:20px"><button class="pri" onclick="addWeight()">Simpan</button></div>
+   <p class="tiny muted" style="margin:8px 0 0">Timbang setiap pagi selepas ke tandas, sebelum makan/minum, pakaian minimum. Berat harian naik turun 0.5–1.5 kg itu normal (air, garam, karbo) — app guna <b>purata 7 hari</b> untuk tengok trend sebenar.</p>
+  </div>
+  <div class="card">
+   <div class="row"><div><div class="muted small">Berat trend (purata 7 hari)</div><div class="big">${r1(c.kg)} <span style="font-size:16px">kg</span></div></div><div class="spacer"></div>
+   <div style="text-align:right"><div class="muted small">Dah turun</div><div style="font-size:22px;font-weight:700" class="${lost>0?'pos':''}">${lost>0?'−':''}${r1(Math.abs(lost))} kg</div></div></div>
+   <div class="bar" style="margin:10px 0 6px"><i style="width:${pct}%"></i></div>
+   <div class="row small muted"><span>Mula ${p.startKg} kg</span><div class="spacer"></div><b style="color:var(--brand)">${Math.round(pct)}%</b><div class="spacer"></div><span>Sasaran ${p.goalKg} kg</span></div>
+   <p class="small" style="margin:10px 0 0">Baki <b>${r1(c.remain)} kg</b>. ${etaText(c)}</p>
+  </div>
+  <div class="card">
+   <h2>🎯 Sasaran harian</h2>
+   <div class="grid3">
+    <div class="stat"><b>${c.kcal}</b><span>kcal</span></div>
+    <div class="stat"><b>${c.protein}g</b><span>protein</span></div>
+    <div class="stat"><b>${c.water}L</b><span>air</span></div>
+   </div>
+   ${macroBars(ft,c)}
+   <div class="row" style="margin-top:10px"><button class="sm" onclick="go('food')">+ Log makanan</button><span class="tiny muted">Baki kalori: <b>${Math.round(c.kcal-ft.k)}</b> kcal</span></div>
+  </div>
+  <div class="card">
+   <h2>${gymToday?'🏋️ Hari gym':'🚶 Hari rehat'}</h2>
+   ${gymToday?(done?`<p class="pos">✅ Sesi gym hari ini selesai. Mantap!</p>`:`<p style="margin:0 0 8px">Sesi seterusnya: <b>${ns.n}</b> · ${ns.ex.length} senaman · ~60 min</p><button class="pri" onclick="startWorkout('${ns.id}')">Mula sesi</button>`)
+    :`<p class="small" style="margin:0 0 8px">Badan bina otot masa rehat. Sasaran: <b>${c.steps.toLocaleString()} langkah</b> atau jalan laju 30–45 min. Elak duduk lama.</p>${done?'<p class="pos small">✅ Ada sesi tambahan hari ini.</p>':''}`}
+  </div>
+  <div class="card">
+   <div class="row"><h2 style="margin:0">✅ Checklist hari ini</h2><div class="spacer"></div><span class="chip ${score>=6?'on':''}">${score}/${items.length}</span></div>
+   ${items.map(([ok,n,v])=>`<div class="check"><div class="tick ${ok?'on':''}">${ok?'✓':''}</div><div style="flex:1">${n}<div class="tiny muted">${v}</div></div></div>`).join('')}
+   <h3>Rekod cepat</h3>
+   <div class="row" style="margin-bottom:8px"><span style="flex:1">💧 Air: <b>${L.water}</b> gelas (250ml)</span><button class="sm" onclick="water(-1)">−</button><button class="sm pri" onclick="water(1)">+1 gelas</button></div>
+   <div class="grid2">
+    <label class="f">👣 Langkah<input type="number" inputmode="numeric" value="${L.steps}" onchange="setDaily('steps',this.value)"></label>
+    <label class="f">😴 Tidur malam tadi (jam)<input type="number" step="0.5" inputmode="decimal" value="${L.sleep}" onchange="setDaily('sleep',this.value)"></label>
+   </div>
+   ${!gymToday?`<label class="row small"><input type="checkbox" ${L.cardio?'checked':''} onchange="setDaily('cardio',this.checked)"> Dah buat rehat aktif / cardio ringan</label>`:''}
+  </div>
+  ${adviceCard(true)}`;
+}
+function dailyCheckToast(){}
+function etaText(c){
+  const reg=regression(); const p=DB.profile;
+  if(c.remain<=0) return '🎉 <b>Tahniah! Kau dah capai berat sasaran.</b> Tukar ke mod kekal: naikkan kalori ke ~'+c.tdee+' kcal.';
+  let s='';
+  if(reg && reg.perWeek>0.05){ const wk=c.remain/reg.perWeek; s=`Ikut kadar sebenar kau (${r1(reg.perWeek)} kg/minggu), anggaran capai sasaran: <b>${fmtDL(addDays(today(),Math.round(wk*7)))}</b> (~${Math.ceil(wk)} minggu).`; }
+  else { const wk=c.remain/p.pace; s=`Ikut pelan (${p.pace} kg/minggu), anggaran capai sasaran: <b>${fmtDL(addDays(today(),Math.round(wk*7)))}</b> (~${Math.ceil(wk)} minggu). Anggaran lebih tepat selepas 1–2 minggu timbang.`; }
+  return s;
+}
+function macroBars(ft,c){
+  const b=(n,v,t,u)=>{ const pc=Math.min(100,v/t*100); return `<div style="margin-top:8px"><div class="row small"><span>${n}</span><div class="spacer"></div><span class="muted">${Math.round(v)} / ${t} ${u}</span></div><div class="bar ${v>t*1.08?'over':''}"><i style="width:${pc}%"></i></div></div>`; };
+  return b('Kalori',ft.k,c.kcal,'kcal')+b('Protein',ft.p,c.protein,'g')+b('Karbohidrat',ft.c,c.carb,'g')+b('Lemak',ft.f,c.fat,'g');
+}
+function addWeight(){ const v=parseFloat($('#wIn').value); if(!v||v<30||v>300) return toast('Masukkan berat yang betul');
+  const t=today(); DB.weights=DB.weights.filter(w=>w.d!==t); DB.weights.push({d:t,kg:r1(v)}); save();
+  const prev=sortedW().filter(w=>w.d<t).pop();
+  toast(prev?(v<prev.kg?`Turun ${r1(prev.kg-v)} kg dari semalam 👏`:v>prev.kg?'Naik sikit — normal, tengok trend mingguan 👍':'Sama dengan sebelum ini'):'Disimpan'); render(); }
+function water(n){ const L=dayLog(today()); L.water=Math.max(0,(L.water||0)+n); save(); render(); }
+function setDaily(k,v){ const L=dayLog(today()); L[k]=v; save(); render(); }
+
+/* ---------- Nasihat mingguan (adaptif) ---------- */
+function adviceCard(compact){
+  const p=DB.profile, c=calc(), reg=regression(), w=sortedW();
+  let msg='', act='';
+  const first=w.length?w[0].d:today(); const daysIn=dayDiff(first,today());
+  if(c.remain<=0){ msg='🎉 Sasaran tercapai! Untuk kekal: naikkan kalori secara beransur (+100–150 kcal seminggu) sehingga berat stabil. Teruskan gym untuk kekalkan otot.'; }
+  else if(!reg || daysIn<10){ msg=`📅 Teruskan timbang setiap hari. Analisis kadar turun berat akan keluar selepas ~10 hari data (sekarang: ${w.length} rekod).`; }
+  else{
+    const rate=reg.perWeek, pctBW=rate/c.kg*100;
+    if(rate<=0.1){ msg=`⚠️ Berat tak turun dalam ${reg.span} hari kebelakangan (${r1(rate)} kg/minggu). Semak: (1) log SEMUA makanan termasuk minyak & air manis, (2) langkah harian. Jika dah betul, kurangkan 150 kcal.`; act=`<button class="sm pri" onclick="adjK(-150)">Kurangkan 150 kcal</button>`; }
+    else if(rate<p.pace*0.6){ msg=`🐢 Turun ${r1(rate)} kg/minggu — lebih perlahan dari pelan (${p.pace}). Boleh kurangkan 100 kcal atau tambah 2,000 langkah sehari.`; act=`<button class="sm" onclick="adjK(-100)">Kurangkan 100 kcal</button>`; }
+    else if(pctBW>1.2 || rate>p.pace*1.6){ msg=`⚡ Turun ${r1(rate)} kg/minggu — terlalu laju, risiko hilang otot & tenaga. Tambah 150 kcal (lebih karbo sebelum gym).`; act=`<button class="sm" onclick="adjK(150)">Tambah 150 kcal</button>`; }
+    else { msg=`✅ On track! Turun ${r1(rate)} kg/minggu (pelan: ${p.pace}). Jangan ubah apa-apa — konsisten.`; }
+  }
+  const adj=DB.kcalAdj?`<div class="tiny muted" style="margin-top:6px">Pelarasan kalori aktif: ${DB.kcalAdj>0?'+':''}${DB.kcalAdj} kcal <a href="#" onclick="adjK(-DB.kcalAdj);return false">reset</a></div>`:'';
+  return `<div class="card"><h2>🧠 Analisis ${compact?'':'& cadangan '}mingguan</h2><div class="note">${msg}</div>${act?`<div class="row" style="margin-top:8px">${act}</div>`:''}${adj}</div>`;
+}
+function adjK(n){ DB.kcalAdj=(DB.kcalAdj||0)+n; save(); toast(n?`Kalori ${n>0?'+':''}${n} kcal — sasaran baru ${calc().kcal} kcal`:'Reset'); render(); }
+
+/* ---------- Makan ---------- */
+let fQuery='', fMeal='Sarapan', menuIdx=0;
+function vFood(){
+  const c=calc(), L=DB.food[foodDate]||[], ft=foodTotals(foodDate);
+  const meals=['Sarapan','Tengah hari','Petang','Malam','Snek'];
+  return `
+  <div class="card">
+   <div class="row"><button class="sm" onclick="fd(-1)">‹</button><b style="flex:1;text-align:center">${foodDate===today()?'Hari ini':fmtDL(foodDate)}</b><button class="sm" onclick="fd(1)" ${foodDate>=today()?'disabled':''}>›</button></div>
+   ${macroBars(ft,c)}
+   <p class="small" style="margin:10px 0 0">Baki: <b>${Math.round(c.kcal-ft.k)} kcal</b> · protein lagi <b>${Math.max(0,Math.round(c.protein-ft.p))} g</b></p>
+  </div>
+  ${snapCard()}
+  <div class="card">
+   <h2>+ Cari / tambah manual</h2>
+   <div class="row" style="margin-bottom:8px">${meals.map(m=>`<button class="sm ${fMeal===m?'pri':''}" onclick="fMeal='${m}';render()">${m}</button>`).join('')}</div>
+   <input id="fq" placeholder="Cari: nasi, ayam, roti canai, teh tarik…" value="${esc(fQuery)}" oninput="fQuery=this.value;showFoods()">
+   <div id="fres" class="food-res"></div>
+   <details style="padding-bottom:0"><summary class="small">Makanan lain (isi sendiri)</summary>
+    <label class="f" style="margin-top:8px">Nama<input id="cf_n" placeholder="cth: Nasi bujang + telur"></label>
+    <div class="grid2"><label class="f">Kalori (kcal)<input id="cf_k" type="number" inputmode="numeric"></label><label class="f">Protein (g)<input id="cf_p" type="number" inputmode="decimal"></label>
+    <label class="f">Karbo (g)<input id="cf_c" type="number" inputmode="decimal"></label><label class="f">Lemak (g)<input id="cf_f" type="number" inputmode="decimal"></label></div>
+    <label class="row small" style="margin-bottom:8px"><input type="checkbox" id="cf_save" checked> Simpan dalam senarai makanan saya</label>
+    <button class="pri sm" onclick="addCustom()">Tambah</button>
+   </details>
+  </div>
+  <div class="card">
+   <h2>📝 Log ${foodDate===today()?'hari ini':fmtD(foodDate)}</h2>
+   ${L.length?meals.filter(m=>L.some(x=>x.m===m)).map(m=>{ const I=L.map((x,i)=>[x,i]).filter(([x])=>x.m===m); const k=I.reduce((s,[x])=>s+x.k*x.q,0);
+     return `<h3>${m} <span class="muted small">· ${Math.round(k)} kcal</span></h3><div class="list">${I.map(([x,i])=>`<div>${x.ph?`<img class="thumbx" src="${x.ph}" alt="">`:''}<div style="flex:1">${esc(x.n)}${x.ai?' <span class="chip on" style="font-size:10px;padding:1px 6px">📸 AI</span>':''}<div class="tiny muted">${x.q}× ${esc(x.u)} · ${Math.round(x.p*x.q)}g protein</div></div><b class="small">${Math.round(x.k*x.q)}</b><button class="sm ghost danger" onclick="delFood(${i})">✕</button></div>`).join('')}</div>`; }).join('')
+    :'<p class="muted small">Belum ada makanan direkod. Cari di atas atau guna menu contoh di bawah.</p>'}
+  </div>
+  ${menuCard(c)}
+  <div class="card">
+   <h2>🍛 Cara makan untuk kurus</h2>
+   <ul class="small" style="padding-left:18px;margin:0">
+    <li><b>Pinggan sihat:</b> ½ sayur, ¼ protein (ayam/ikan/telur/tempe), ¼ nasi (1 senduk, bukan 2).</li>
+    <li><b>Protein setiap kali makan</b> (25–40 g) — kenyang lebih lama & jaga otot.</li>
+    <li><b>Minuman kosong:</b> tukar teh tarik (150 kcal) → teh O kosong. 2 gelas sehari = ~2 kg lemak sebulan.</li>
+    <li>Pilih <b>bakar, rebus, kukus, air fryer</b> berbanding goreng / santan.</li>
+    <li>Di mamak: roti telur → thosai; nasi goreng → nasi kosong + ayam bakar + sayur; minta <b>kuah sikit</b>.</li>
+    <li>Makan perlahan (15–20 min), berhenti bila 80% kenyang.</li>
+    <li>Lepas gym: protein + karbo dalam 2 jam (cth: whey + pisang, atau nasi + ayam).</li>
+    <li>Tak perlu buang nasi terus — kawal kuantiti. Diet yang boleh kekal lebih penting dari diet paling ketat.</li>
+   </ul>
+  </div>`;
+}
+function fd(n){ const d=addDays(foodDate,n); if(d>today()) return; foodDate=d; render(); }
+function showFoods(){ const el=$('#fres'); if(!el) return; const q=fQuery.trim().toLowerCase();
+  const list=allFoods().filter(f=>!q||f[1].toLowerCase().includes(q)).slice(0,q?40:12);
+  el.innerHTML=list.map(f=>`<div onclick="pickFood('${f[0]}')"><div style="flex:1">${esc(f[1])}<div class="tiny muted">${esc(f[2])} · P ${f[4]}g · K ${f[5]}g · L ${f[6]}g</div></div><b class="small">${f[3]}</b></div>`).join('')||'<div class="muted small">Tiada. Guna "Makanan lain" di bawah.</div>'; }
+function pickFood(id){ const f=foodById(id); const q=prompt(`${f[1]}\n${f[2]} = ${f[3]} kcal\n\nBerapa hidangan? (cth: 1, 0.5, 2)`,'1'); if(q===null) return; const n=parseFloat(q); if(!n||n<=0) return toast('Kuantiti tak sah');
+  (DB.food[foodDate]=DB.food[foodDate]||[]).push({id:f[0],n:f[1],u:f[2],k:f[3],p:f[4],c:f[5],f:f[6],q:n,m:fMeal}); save(); toast('Ditambah: '+f[1]); render(); }
+function addCustom(){ const n=$('#cf_n').value.trim(), k=+$('#cf_k').value; if(!n||!k) return toast('Isi nama & kalori');
+  const o={n,u:'1 hidangan',k,p:+$('#cf_p').value||0,c:+$('#cf_c').value||0,f:+$('#cf_f').value||0};
+  if($('#cf_save').checked){ const id='c'+Date.now(); DB.customFoods.push({id,...o}); o.id=id; }
+  (DB.food[foodDate]=DB.food[foodDate]||[]).push({...o,q:1,m:fMeal}); save(); toast('Ditambah'); render(); }
+function delFood(i){ DB.food[foodDate].splice(i,1); save(); render(); }
+function scaledMenu(M,target){
+  const base=M.meals.reduce((s,[,it])=>s+it.reduce((a,[id,q])=>a+FMAP[id][3]*q,0),0);
+  const fixed=M.meals.reduce((s,[,it])=>s+it.filter(x=>!x[2]).reduce((a,[id,q])=>a+FMAP[id][3]*q,0),0);
+  const k=Math.max(0.5,Math.min(2.2,(target-fixed)/(base-fixed)));
+  return M.meals.map(([n,it])=>[n,it.map(([id,q,s])=>[id,s?Math.max(0.5,Math.round(q*k*2)/2):q])]);
+}
+function menuCard(c){
+  const M=MENUS[menuIdx], meals=scaledMenu(M,c.kcal); let T={k:0,p:0};
+  const html=meals.map(([n,it])=>{ let mk=0; const rows=it.map(([id,q])=>{ const f=FMAP[id]; mk+=f[3]*q; T.k+=f[3]*q; T.p+=f[4]*q; return `<div><div style="flex:1">${esc(f[1])}<div class="tiny muted">${q}× ${esc(f[2])}</div></div><span class="small">${Math.round(f[3]*q)}</span></div>`; }).join('');
+    return `<h3>${n} <span class="muted small">· ${Math.round(mk)} kcal</span> <button class="sm ghost" onclick="addMeal(${menuIdx},'${n}')">+ log</button></h3><div class="list">${rows}</div>`; }).join('');
+  return `<div class="card"><h2>📋 Menu contoh ikut sasaran kau</h2>
+   <div class="seg" style="margin-bottom:6px">${MENUS.map((m,i)=>`<button class="${i===menuIdx?'on':''}" onclick="menuIdx=${i};render()">${'ABC'[i]}</button>`).join('')}</div>
+   <div class="small muted">${M.n}</div>${html}
+   <p class="small" style="margin:10px 0 0"><b>Jumlah: ~${Math.round(T.k)} kcal · ${Math.round(T.p)} g protein</b> <span class="muted">(sasaran ${c.kcal} kcal / ${c.protein} g)</span></p>
+   <p class="tiny muted">Kuantiti nasi/roti/protein dah dilaraskan ikut sasaran kalori kau. ${T.p<c.protein-10?'Protein masih kurang — tambah 1 skop whey, 2 putih telur, atau 100g ayam.':''}</p></div>`;
+}
+function addMeal(mi,name){ const meals=scaledMenu(MENUS[mi],calc().kcal); const it=meals.find(m=>m[0]===name)[1];
+  const tag=name.startsWith('Sarapan')?'Sarapan':name.startsWith('Tengah')?'Tengah hari':name.startsWith('Petang')?'Petang':'Malam';
+  const L=(DB.food[foodDate]=DB.food[foodDate]||[]); it.forEach(([id,q])=>{ const f=FMAP[id]; L.push({id,n:f[1],u:f[2],k:f[3],p:f[4],c:f[5],f:f[6],q,m:tag}); });
+  save(); toast(name+' dilog'); render(); }
+
+/* ---------- Gym ---------- */
+const COMPOUND=['squat','goblet','legpress','rdl','dbrdl','hipthrust','bench','dbbench','pullup','latpd','row'];
+function hasEq(k){ return !k || (DB.equip||{})[k]!==false; }
+function resolveEx(id){ let x=id, n=0; while(EX[x] && !hasEq(EX[x].eq) && EX[x].alt && n<4){ x=EX[x].alt; n++; } return x; }
+function sessList(s){ return s.ex.map(([id,st,rp])=>[resolveEx(id),st,rp,id]); }
+function voiceOn(){ return DB.voiceOn!==false; }
+/* --- Pemain suara (satu elemen audio, giliran fail) --- */
+let vQueue=[], vCb=null;
+function say(keys,cb){ if(!Array.isArray(keys)) keys=[keys]; vQueue=keys.slice(); vCb=cb||null; nextVoice(); }
+function sayAdd(keys){ if(!Array.isArray(keys)) keys=[keys]; const a=$('#voice'); vQueue.push(...keys); if(a.paused||a.ended) nextVoice(); }
+function nextVoice(){ const a=$('#voice'); if(!vQueue.length){ const c=vCb; vCb=null; c&&c(); return; } const k=vQueue.shift();
+  if(!voiceOn()){ setTimeout(nextVoice,k.startsWith('ex-')?3500:600); return; }
+  a.onended=nextVoice; a.onerror=nextVoice; a.src='media/voice/'+k+'.mp3'; a.play().catch(()=>setTimeout(nextVoice,800)); }
+function stopVoice(){ vQueue=[]; vCb=null; const a=$('#voice'); a.onended=null; a.onplay=null; a.pause(); }
+/* --- Media: video sendiri jika ada, jika tidak 2 gambar orang sebenar --- */
+function media(id,cls=''){ const v=(typeof VIDEOS!=='undefined')&&VIDEOS[id];
+  if(v) return `<div class="media ${cls}"><video src="media/video/${id}.mp4" muted loop playsinline autoplay></video></div>`;
+  return `<div class="media ${cls}"><img src="media/ex/${id}-0.jpg" alt=""><img class="b" src="media/ex/${id}-1.jpg" alt=""></div>`; }
+function thumb(id){ return `<img class="thumbx" src="media/ex/${id}-1.jpg" alt="" loading="lazy">`; }
+
+let ovT=[]; function clearOv(){ ovT.forEach(t=>{clearTimeout(t);clearInterval(t);}); ovT=[]; stopVoice(); releaseWake(); }
+function closeOv(){ clearOv(); $('#ov').innerHTML=''; document.body.classList.remove('noscroll'); render(); }
+function openOv(html){ $('#ov').innerHTML=`<div class="ovw">${html}</div>`; document.body.classList.add('noscroll'); }
+let wakeLock=null; async function keepAwake(){ try{ wakeLock=await navigator.wakeLock?.request('screen'); }catch(e){} }
+function releaseWake(){ try{ wakeLock?.release(); }catch(e){} wakeLock=null; }
+
+function vGym(){
+  const p=DB.profile, P=plan();
+  if(DB.draft) return workoutView();
+  const ns=nextSession();
+  const wk=DB.workouts.filter(w=>w.d>=addDays(today(),-6)).length;
+  const swapped=P.s.flatMap(s=>s.ex).filter(([id])=>resolveEx(id)!==id).length;
+  return `
+  <div class="card">
+   <div class="row"><h2 style="margin:0">${P.n}</h2><div class="spacer"></div><span class="chip ${wk>=p.gymDays?'on':''}">Minggu ini: ${wk}/${p.gymDays}</span></div>
+   <p class="small muted">${P.why}</p>
+   <p class="small" style="margin:0">Hari gym: <b>${(p.days||[]).slice().sort((a,b)=>(a||7)-(b||7)).map(d=>HARI[d]).join(', ')||'-'}</b> · Tahap: <b>${p.level==='pemula'?'Pemula':'Sederhana'}</b></p>
+  </div>
+  <div class="card">
+   <h2>▶️ Sesi seterusnya: ${ns.n}</h2>
+   <button class="pri" onclick="startWorkout('${ns.id}')">Mula sesi ini</button>
+   <div class="row" style="margin-top:10px"><span class="small muted">Atau pilih:</span>${P.s.map(s=>`<button class="sm" onclick="startWorkout('${s.id}')">${s.id}</button>`).join('')}</div>
+  </div>
+  ${cardioCard()}
+  ${P.s.map(s=>`<div class="card"><h2>${s.n}</h2><div class="list">${sessList(s).map(([id,st,rp,orig])=>`<div onclick="openEx('${id}')" style="cursor:pointer">${thumb(id)}<div style="flex:1"><b class="small">${EX[id].n}</b><div class="tiny muted">${EX[id].m}${id!==orig?` · <span class="warn">ganti ${EX[orig].n}</span>`:''}</div></div><span class="chip">${exSets(st,p)}×${rp}${EX[id].timed?'s':''}</span><span class="muted">›</span></div>`).join('')}</div><p class="tiny muted" style="margin:8px 0 0">Tekan senaman untuk tengok cara buat + tutorial bersuara.</p></div>`).join('')}
+  <div class="card"><h2>🏋️ Alat di gym saya</h2><p class="tiny muted" style="margin-top:0">Matikan alat yang gym kau tiada — app tukar senaman dengan alternatif.${swapped?` <b>${swapped} senaman sedang diganti.</b>`:''}</p>
+   ${Object.entries(EQUIP).map(([k,n])=>`<div class="check" onclick="toggleEq('${k}')" style="cursor:pointer"><span style="flex:1">${n}</span><span class="tog ${hasEq(k)?'on':''}"><i></i></span></div>`).join('')}</div>
+  <div class="card"><h2>📌 Struktur setiap sesi</h2>
+   <ol class="small" style="padding-left:18px;margin:0">
+    <li><b>Warm-up 5–8 min:</b> jalan / basikal + 1–2 set ringan untuk senaman pertama.</li>
+    <li><b>Angkat berat 40–50 min:</b> rehat 2–3 min (senaman besar), 60–90 saat (senaman kecil). App kira masa rehat & bagi tahu dengan suara.</li>
+    <li><b>Intensiti:</b> berhenti bila tinggal 1–2 rep lagi sebelum gagal. Teknik dahulu, berat kemudian.</li>
+    <li><b>Kardio 10–20 min</b> selepas angkat berat (bahagian Kardio di atas).</li>
+    <li><b>Progressive overload:</b> bila semua set capai rep maksimum, naik 2.5 kg (atas) / 5 kg (kaki). App akan bagi tahu.</li>
+   </ol></div>
+  <div class="card"><h2>🕑 Sejarah</h2>${(DB.workouts.length||(DB.cardio||[]).length)?`<table><tr><th>Tarikh</th><th>Sesi</th><th class="r">Volum</th><th></th></tr>${historyRows()}</table>`:'<p class="muted small">Belum ada sesi direkod.</p>'}</div>`;
+}
+function historyRows(){
+  const rows=DB.workouts.map((w,i)=>({d:w.d,t:'w',i,html:`<td>${fmtD(w.d)}</td><td>${esc(w.name)}${w.cardio?` <span class="tiny muted">+${w.cardio}m kardio</span>`:''}</td><td class="r">${Math.round(volume(w)).toLocaleString()} kg</td><td class="r"><button class="sm ghost danger" onclick="delWorkout(${i})">✕</button></td>`}))
+   .concat((DB.cardio||[]).map((c,i)=>({d:c.d,t:'c',i,html:`<td>${fmtD(c.d)}</td><td>🏃 ${esc(c.n)}</td><td class="r">${c.min} min · ${c.kcal} kcal</td><td class="r"><button class="sm ghost danger" onclick="delCardio(${i})">✕</button></td>`})));
+  return rows.sort((a,b)=>a.d<b.d?1:-1).slice(0,40).map(r=>`<tr>${r.html}</tr>`).join('');
+}
+function toggleEq(k){ DB.equip=DB.equip||{}; DB.equip[k]=!hasEq(k); save(); render(); }
+function delCardio(i){ if(!confirm('Padam rekod kardio ini?')) return; DB.cardio.splice(i,1); save(); render(); }
+function findSession(sid){ for(const k in PLANS){ const s=PLANS[k].s.find(x=>x.id===sid); if(s) return s; } return null; }
+function lastPerf(exId){ for(let i=DB.workouts.length-1;i>=0;i--){ const e=DB.workouts[i].ex?.[exId]; if(e&&e.some(s=>s.ok)) return e; } return null; }
+function topRep(rp){ return +String(rp).split('-').pop(); }
+function restSec(id){ return COMPOUND.includes(id)?150:75; }
+function startWorkout(sid){ const s=findSession(sid), p=DB.profile;
+  if(DB.draft && !confirm('Ada sesi belum siap. Buang dan mula baru?')) { tab='gym'; render(); return; }
+  const list=sessList(s).map(([id,st,rp])=>[id,exSets(st,p),rp]); const ex={};
+  list.forEach(([id,n])=>{ const last=lastPerf(id); ex[id]=Array.from({length:n},(_,i)=>({kg:last?.[i]?.kg??last?.[0]?.kg??'',r:'',ok:false})); });
+  DB.draft={d:today(),sid,name:s.n,list,ex,cardio:'',note:'',t0:Date.now()}; save(); tab='gym'; render(); window.scrollTo(0,0); }
+function workoutView(){
+  const D=DB.draft;
+  if(!D.list){ const s=findSession(D.sid); D.list=sessList(s).map(([id,st,rp])=>[id,D.ex[id]?.length||st,rp]); }
+  const done=Object.values(D.ex).flat().filter(x=>x.ok).length, tot=Object.values(D.ex).flat().length;
+  return `<div class="card"><div class="row"><h2 style="margin:0">${esc(D.name)}</h2><div class="spacer"></div><span class="chip on">${done}/${tot} set</span></div>
+   <div class="bar" style="margin-top:10px"><i style="width:${tot?done/tot*100:0}%"></i></div>
+   <p class="tiny muted" style="margin:8px 0 0">Tekan <b>🔁 Ikut saya</b> — gambar bergerak ikut tempo, suara kira rep, set ditanda siap & masa rehat dikira automatik. Atau isi manual & tekan ✓.</p></div>
+  ${D.list.map(([id,st,rp])=>{ const e=EX[id], last=lastPerf(id), top=topRep(rp);
+    let hint=''; if(last){ const allTop=last.filter(x=>x.ok).length>=last.length && last.every(x=>+x.r>=top);
+      hint=`<div class="tiny muted">Sesi lepas: ${last.map(x=>(x.kg||0)+'×'+(x.r||0)).join(', ')}</div>`+(allTop?`<div class="tiny pos">⬆ Semua set capai ${top} rep — cuba naik ${['squat','goblet','legpress','rdl','dbrdl','hipthrust'].includes(id)?'5':'2.5'} kg hari ini!</div>`:''); }
+    const next=D.ex[id].findIndex(x=>!x.ok);
+    return `<div class="card ex" style="padding:12px"><div class="row" onclick="openEx('${id}')" style="cursor:pointer">${thumb(id)}<div style="flex:1"><b>${e.n}</b><div class="tiny muted">${e.m} · rehat ${restSec(id)}s</div></div><span class="chip">${st}×${rp}${e.timed?'s':''}</span></div>
+     ${hint}
+     <div class="row" style="margin-top:8px"><button class="sm pri" ${next<0?'disabled':''} onclick="follow('${id}',${next})">🔁 Ikut saya${next>=0?' · set '+(next+1):''}</button><button class="sm" onclick="openEx('${id}')">▶ Cara buat</button></div>
+     <div class="sets"><span class="tiny muted">Set</span><span class="tiny muted">kg</span><span class="tiny muted">${e.timed?'saat':'rep'}</span><span></span>
+     ${D.ex[id].map((x,i)=>`<span class="small">${i+1}</span><input type="number" step="0.5" inputmode="decimal" value="${x.kg}" onchange="setSet('${id}',${i},'kg',this.value)"><input type="number" inputmode="numeric" value="${x.r}" placeholder="${rp}" onchange="setSet('${id}',${i},'r',this.value)"><button class="ok ${x.ok?'on':''}" onclick="tickSet('${id}',${i})">✓</button>`).join('')}
+     </div></div>`; }).join('')}
+  <div class="card"><label class="f">Kardio selepas gym (minit)<input type="number" inputmode="numeric" value="${D.cardio}" onchange="DB.draft.cardio=this.value;save()" placeholder="cth: 15"></label>
+   <button class="sm" onclick="go('gym');setTimeout(()=>document.getElementById('cardioCard')?.scrollIntoView(),50)" style="margin-bottom:10px">🏃 Buka kardio berpandu</button>
+   <label class="f">Nota (pilihan)<input value="${esc(D.note)}" onchange="DB.draft.note=this.value;save()" placeholder="cth: rasa kuat hari ni"></label>
+   <div class="row"><button class="pri" onclick="finishWorkout()">✅ Selesai & simpan</button><div class="spacer"></div><button class="danger" onclick="if(confirm('Batal sesi ini?')){DB.draft=null;save();render();}">Batal</button></div></div>`;
+}
+function setSet(id,i,k,v){ DB.draft.ex[id][i][k]=v; if(k==='kg'){ DB.draft.ex[id].forEach((x,j)=>{ if(j>i && !x.ok && (x.kg===''||x.kg==null)) x.kg=v; }); } save(); }
+function tickSet(id,i){ const x=DB.draft.ex[id][i]; if(!x.ok && !x.r){ const l=DB.draft.list.find(e=>e[0]===id); x.r=topRep(l[2]); } x.ok=!x.ok; save(); render(); if(x.ok && DB.draft.ex[id].some(s=>!s.ok)) restTimer(restSec(id),id); }
+function volume(w){ return Object.values(w.ex||{}).flat().filter(x=>x.ok).reduce((s,x)=>s+(+x.kg||0)*(+x.r||0),0); }
+function finishWorkout(){ const D=DB.draft; const done=Object.values(D.ex).flat().filter(x=>x.ok).length; if(!done && !confirm('Tiada set ditanda siap. Simpan juga?')) return;
+  DB.workouts.push({d:D.d,sid:D.sid,name:D.name,ex:D.ex,cardio:+D.cardio||0,note:D.note,min:Math.round((Date.now()-D.t0)/60000)}); DB.draft=null; save();
+  say('c-sesisiap'); toast('Sesi disimpan 💪 Jangan lupa protein!'); render(); }
+function delWorkout(i){ if(!confirm('Padam sesi ini?')) return; DB.workouts.splice(i,1); save(); render(); }
+
+/* --- Tutorial senaman --- */
+function openEx(id){ clearOv(); const e=EX[id];
+  const alts=Object.entries(EX).filter(([k,x])=>x.alt===id).map(([k])=>k);
+  openOv(`<div class="ovh"><button class="ghost" onclick="closeOv()">‹ Kembali</button><b style="flex:1;text-align:center">${e.n}</b><button class="ghost" onclick="toggleVoice(this)">${voiceOn()?'🔊':'🔇'}</button></div>
+  <div class="ovb">
+   ${media(id,'loop')}
+   <div class="row" style="margin:10px 0"><span class="chip on">🎯 ${e.m}</span>${e.eq?`<span class="chip">${EQUIP[e.eq]}</span>`:'<span class="chip">Tanpa alat</span>'}</div>
+   <div class="row" style="margin-bottom:12px"><button class="pri" id="tutBtn" onclick="playTut('${id}')">▶ Tutorial bersuara</button><span class="tiny muted">Gambar: posisi mula ↔ posisi akhir</span></div>
+   <div class="card"><h2>Langkah demi langkah</h2><ol class="steps" id="steps">${e.steps.map((s,i)=>`<li id="st${i}">${s}</li>`).join('')}</ol></div>
+   <div class="card mist"><h2>Kesilapan biasa</h2>${e.mist.map(([x,y])=>`<div>❌ <span>${x}</span></div><div style="padding-left:24px" class="pos">✅ ${y}</div>`).join('')}</div>
+   ${e.alt||alts.length?`<div class="card"><h2>Alternatif</h2><div class="list">${[e.alt,...alts].filter(Boolean).map(a=>`<div onclick="openEx('${a}')" style="cursor:pointer">${thumb(a)}<div style="flex:1"><b class="small">${EX[a].n}</b><div class="tiny muted">${EX[a].eq?EQUIP[EX[a].eq]:'Tanpa alat'}</div></div><span class="muted">›</span></div>`).join('')}</div></div>`:''}
+  </div>`); }
+function playTut(id){ const e=EX[id], btn=$('#tutBtn'), a=$('#voice');
+  const reset=()=>{ a.onplay=null; btn.dataset.on=''; btn.textContent='▶ Tutorial bersuara'; document.querySelectorAll('#steps li').forEach(l=>l.classList.remove('on')); };
+  if(btn.dataset.on){ stopVoice(); reset(); return; }
+  btn.dataset.on='1'; btn.textContent='⏹ Berhenti';
+  let idx=-1; a.onplay=()=>{ idx++; document.querySelectorAll('#steps li').forEach((l,i)=>l.classList.toggle('on',i===idx-1)); };
+  say(['c-tutorial',...e.steps.map((_,i)=>'ex-'+id+'-'+(i+1))],reset); }
+function toggleVoice(b){ DB.voiceOn=!voiceOn(); save(); b.textContent=voiceOn()?'🔊':'🔇'; if(!voiceOn()) stopVoice(); }
+
+/* --- Mod Ikut Saya: tempo + kira rep dengan suara --- */
+function follow(id,si){ clearOv(); const e=EX[id], D=DB.draft, l=D.list.find(x=>x[0]===id), target=topRep(l[2]), set=D.ex[id][si];
+  const PH=2000; let rep=0, phase=0, stopped=false;
+  openOv(`<div class="ovh"><button class="ghost" onclick="closeOv()">✕ Tutup</button><b style="flex:1;text-align:center">${e.n} · Set ${si+1}/${D.ex[id].length}</b><button class="ghost" onclick="toggleVoice(this)">${voiceOn()?'🔊':'🔇'}</button></div>
+  <div class="ovb"><div style="position:relative">${media(id,'manual')}<div class="cnt"><b id="fcnt">${e.timed?target:0}</b><span>${e.timed?'saat':'/ '+target+' rep'}</span></div></div>
+   <div class="cuebar" id="fcue">Bersedia…</div>
+   <div class="row" style="justify-content:center;gap:10px;margin:14px 0"><button class="pri" id="fdone" onclick="followDone()">✓ Siap set</button><button onclick="closeOv()">Berhenti</button></div>
+   <p class="tiny muted" style="text-align:center">${set.kg?'Berat: <b>'+set.kg+' kg</b> · ':''}Tekan "Siap set" bila habis lebih awal. Bilangan rep disimpan automatik.</p></div>`);
+  keepAwake();
+  const img=()=>$('#ov .media img.b'); const cue=t=>{ const c=$('#fcue'); if(c) c.textContent=t; };
+  window.followDone=()=>{ if(stopped) return; stopped=true; clearOv(); const done=e.timed?(target-(window._left||0)):rep;
+    set.r=Math.max(done,set.r?+set.r:0)||done; set.ok=true; save(); say('c-setsiap');
+    $('#ov').innerHTML=''; document.body.classList.remove('noscroll'); render(); if(D.ex[id].some(s=>!s.ok)) restTimer(restSec(id),id); };
+  if(e.timed){ let left=target; window._left=left; say('c-mula',()=>{ cue('Tahan! Badan lurus');
+      const t=setInterval(()=>{ left--; window._left=left; const c=$('#fcnt'); if(c) c.textContent=left;
+        if(left===Math.floor(target/2)) say('c-separuh'); if(left===10) say('c-sepuluh'); if(left<=0){ clearInterval(t); followDone(); } },1000); ovT.push(t); });
+    return; }
+  const [c1,c2]=e.rep;
+  say('c-mula',()=>{ const tick=()=>{ if(stopped) return;
+      if(phase===0){ img()?.classList.add('on'); cue(CUES[c1]+'…'); if(rep<2) say('c-'+c1); phase=1; ovT.push(setTimeout(tick,PH)); }
+      else { img()?.classList.remove('on'); cue(CUES[c2]+'!'); if(rep<2) say('c-'+c2);
+        ovT.push(setTimeout(()=>{ rep++; const c=$('#fcnt'); if(c) c.textContent=rep;
+          const k=['n-'+Math.min(rep,20)]; if(rep===target-2) k.push('c-duaLagi'); if(rep===target-1) k.push('c-satulagi'); if(rep===Math.round(target/2)&&target>=8) k.push('c-bagus');
+          if(rep>=2) say(k); else sayAdd(k);
+          if(rep>=target){ ovT.push(setTimeout(followDone,1200)); return; } phase=0; tick(); },PH)); } };
+    tick(); }); }
+/* --- Pemasa rehat --- */
+let restEnd=0, restI=null;
+function restTimer(sec,id){ clearInterval(restI); restEnd=Date.now()+sec*1000; let said10=false;
+  const bar=()=>{ let el=$('#restbar'); if(!el){ el=document.createElement('div'); el.id='restbar'; el.className='restbar'; document.body.appendChild(el); }
+    const left=Math.max(0,Math.round((restEnd-Date.now())/1000));
+    el.innerHTML=`<span>⏱ Rehat</span><b>${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</b><button class="sm" onclick="restEnd+=30000">+30s</button><button class="sm" onclick="endRest()">Langkau</button>`;
+    if(left===10&&!said10){ said10=true; say('c-sepuluh'); }
+    if(left<=0){ endRest(true); } };
+  bar(); restI=setInterval(bar,500); }
+function endRest(natural){ clearInterval(restI); restI=null; $('#restbar')?.remove(); if(natural){ say('c-setnext'); navigator.vibrate?.(300); } }
+
+/* --- Kardio berpandu --- */
+let cMach=null;
+function cardioCard(){
+  const mach=Object.entries(CARDIO).filter(([k,c])=>hasEq(c.eq)); if(!mach.length) return '';
+  if(!cMach||!hasEq(CARDIO[cMach]?.eq)) cMach=mach[0][0];
+  const C=CARDIO[cMach]; const wk=(DB.cardio||[]).filter(c=>c.d>=addDays(today(),-6)).reduce((s,c)=>s+c.min,0);
+  return `<div class="card" id="cardioCard"><div class="row"><h2 style="margin:0">🏃 Kardio berpandu</h2><div class="spacer"></div><span class="chip ${wk>=90?'on':''}">Minggu ini: ${wk} min</span></div>
+   <div class="row" style="margin:10px 0">${mach.map(([k,c])=>`<button class="sm ${k===cMach?'pri':''}" onclick="cMach='${k}';render()">${EQUIP[c.eq].split(' ')[0]} ${c.n}</button>`).join('')}</div>
+   ${media(C.img,'loop sm')}
+   <div class="list" style="margin-top:6px">${C.progs.map(pg=>{ const min=pg.ph.reduce((s,p)=>s+p[1],0); return `<div><div style="flex:1"><b class="small">${pg.n}</b><div class="tiny muted">${Math.round(min)} min · ~${Math.round(min*pg.kcalMin)} kcal</div><div class="tiny" style="color:var(--brand)">${pg.lv}</div></div><button class="sm pri" onclick="startCardio('${cMach}','${pg.id}')">▶ Mula</button></div>`; }).join('')}</div>
+   <p class="tiny muted" style="margin:6px 0 0">Suara jurulatih bagi tahu bila tukar kelajuan / fasa. Skrin kekal menyala semasa kardio.</p></div>`;
+}
+function startCardio(mk,pid){ clearOv(); const C=CARDIO[mk], pg=C.progs.find(p=>p.id===pid);
+  const ph=pg.ph.map(p=>({n:p[0],s:Math.round(p[1]*60),set:p[2],v:p[3],img:p[4]})); const total=ph.reduce((s,p)=>s+p.s,0);
+  let t0=Date.now(), pausedAt=0, pausedMs=0, cur=-1, saidMin=false, saidHalf=false, fr=0, finished=false;
+  const segs=ph.map(p=>`<i style="flex:${p.s};background:${/Lari|Laju/.test(p.n)?'#f97316':/Pemanasan|Penyejukan/.test(p.n)?'#94a3b8':'#2dd4bf'}"></i>`).join('');
+  openOv(`<div class="ovh"><button class="ghost" onclick="stopCardio()">✕ Tamat</button><b style="flex:1;text-align:center">${C.n} · ${pg.n}</b><button class="ghost" onclick="toggleVoice(this)">${voiceOn()?'🔊':'🔇'}</button></div>
+  <div class="ovb"><div class="media manual" id="cmed"><img id="cimgA" src="media/ex/${ph[0].img}-0.jpg"><img class="b" id="cimgB" src="media/ex/${ph[0].img}-1.jpg"></div>
+   <div class="card" style="margin-top:12px"><div class="row"><span class="chip on" id="cph" style="font-size:15px;font-weight:700"></span><div class="spacer"></div><b id="ccd" style="font-size:34px"></b></div>
+    <div style="font-size:18px;font-weight:600;margin-top:8px" id="cset"></div>
+    <div class="tl">${segs}<s id="cpos"></s></div>
+    <div class="row tiny muted"><span id="cel"></span><div class="spacer"></div><span id="crem"></span></div>
+    <div class="row" style="margin-top:12px"><button id="cpause" onclick="pauseCardio()">⏸ Rehat</button><div class="spacer"></div><span class="tiny muted">~<b id="ckcal">0</b> kcal</span></div></div>
+   <div class="card mist"><h2>Tips ${C.n}</h2>${pg.how.map(h=>`<div>✅ <span>${h}</span></div>`).join('')}</div></div>`);
+  keepAwake();
+  const fmt=s=>Math.floor(s/60)+':'+String(Math.max(0,Math.floor(s%60))).padStart(2,'0');
+  window.pauseCardio=()=>{ if(pausedAt){ pausedMs+=Date.now()-pausedAt; pausedAt=0; $('#cpause').textContent='⏸ Rehat'; } else { pausedAt=Date.now(); $('#cpause').textContent='▶ Sambung'; stopVoice(); } };
+  window.stopCardio=(done)=>{ if(finished) return; finished=true; const el=Math.min(total,((pausedAt||Date.now())-t0-pausedMs)/1000);
+    const min=Math.round(el/60); clearOv(); $('#ov').innerHTML=''; document.body.classList.remove('noscroll');
+    if(min>=1){ (DB.cardio=DB.cardio||[]).push({d:today(),m:mk,p:pid,n:C.n+' · '+pg.n,min,kcal:Math.round(min*pg.kcalMin)}); const L=dayLog(today()); L.cardio=true;
+      if(DB.draft) DB.draft.cardio=String((+DB.draft.cardio||0)+min); save(); toast(`Kardio ${min} min disimpan 🔥`); }
+    if(done) say('c-kardiosiap'); render(); };
+  const loop=()=>{ if(finished) return; const el=((pausedAt||Date.now())-t0-pausedMs)/1000;
+    if(el>=total){ stopCardio(true); return; }
+    let acc=0, i=0; while(i<ph.length && el>=acc+ph[i].s){ acc+=ph[i].s; i++; }
+    const p=ph[i], left=acc+p.s-el;
+    if(i!==cur){ cur=i; $('#cph').textContent=p.n.toUpperCase(); $('#cset').textContent=p.set; $('#cimgA').src='media/ex/'+p.img+'-0.jpg'; $('#cimgB').src='media/ex/'+p.img+'-1.jpg'; if(!pausedAt){ say(p.v); navigator.vibrate?.(200); } }
+    $('#ccd').textContent=fmt(left); $('#cel').textContent=fmt(el)+' berlalu'; $('#crem').textContent='baki '+fmt(total-el);
+    $('#cpos').style.left=(el/total*100)+'%'; $('#ckcal').textContent=Math.round(el/60*pg.kcalMin);
+    if(!pausedAt){ if(!saidHalf && el>=total/2 && ph.length>1){ saidHalf=true; sayAdd('c-separuh'); } if(!saidMin && total-el<=60 && total>120){ saidMin=true; sayAdd('c-seminit'); }
+      fr++; const speed=/Lari|Laju/.test(p.n)?3:6; if(fr%speed===0) $('#cimgB').classList.toggle('on'); } };
+  loop(); ovT.push(setInterval(loop,120));
+}
+
+/* ---------- Snap makanan (AI) ---------- */
+let snap=null; // {img, thumb, meal, note, res, mult[]}
+function snapCard(){ return `<div class="card"><div class="row"><button class="pri" style="flex:1;justify-content:center;padding:14px" onclick="snapPick()">📸 Snap makanan</button><label class="btn" style="flex:none;padding:14px">🖼️<input type="file" accept="image/*" style="display:none" onchange="snapFile(this)"></label></div>
+  <p class="tiny muted" style="margin:8px 0 0">Ambil gambar pinggan — AI kenal pasti makanan, anggar hidangan & kira kalori, protein, karbo, lemak. ${DB.apiKey?'':'<b class="warn">Masukkan API key di Tetapan dahulu.</b>'}</p>
+  <input id="snapCam" type="file" accept="image/*" capture="environment" style="display:none" onchange="snapFile(this)"></div>`; }
+function snapPick(){ if(!DB.apiKey){ toast('Masukkan API key di tab Tetapan dahulu'); go('set'); return; } $('#snapCam').click(); }
+function resizeImg(file,max){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(file), im=new Image(); im.onload=()=>{ const k=Math.min(1,max/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg',0.82)); }; im.onerror=no; im.src=u; }); }
+async function snapFile(inp){ const f=inp.files[0]; inp.value=''; if(!f) return; if(!DB.apiKey){ toast('Masukkan API key di Tetapan dahulu'); go('set'); return; }
+  const h=new Date().getHours(); const meal=h<11?'Sarapan':h<15?'Tengah hari':h<18?'Petang':'Malam';
+  snap={img:await resizeImg(f,1100),thumb:await resizeImg(f,160),meal,note:'',res:null,mult:[]}; snapView(); }
+function snapView(state){ const S=snap; const meals=['Sarapan','Tengah hari','Petang','Malam','Snek'];
+  let body='';
+  if(state==='busy') body=`<div class="media" style="aspect-ratio:4/3"><img src="${S.img}"><div class="scanl"></div></div><div class="card" style="margin-top:12px"><b>🔍 AI sedang menganalisa…</b><div class="bar" style="margin-top:10px"><i class="indet"></i></div><p class="small muted" style="margin:8px 0 0">Kenal pasti makanan, anggar saiz hidangan & kira kalori. Biasanya 10–30 saat.</p></div>`;
+  else if(!S.res) body=`<div class="media" style="aspect-ratio:4/3"><img src="${S.img}"></div>
+   <div class="card" style="margin-top:12px"><div class="row" style="margin-bottom:8px">${meals.map(m=>`<button class="sm ${S.meal===m?'pri':''}" onclick="snap.meal='${m}';snapView()">${m}</button>`).join('')}</div>
+   <label class="f">Nota untuk AI (pilihan)<input id="snNote" value="${esc(S.note)}" placeholder="cth: nasi separuh, ayam buang kulit, kuah banyak"></label>
+   <button class="pri" style="width:100%;justify-content:center;padding:13px" onclick="snapRun()">🔍 Analisa makanan</button></div>
+   <div class="note">💡 Ambil dari atas, cahaya terang, semua lauk nampak. Nota bantu AI lebih tepat (cth "minyak banyak", "air manis").</div>`;
+  else { const R=S.res, c=calc(), ft=foodTotals(foodDate); const T={k:0,p:0,c:0,f:0};
+    R.items.forEach((it,i)=>{ const m=S.mult[i]; T.k+=it.kcal*m; T.p+=it.protein*m; T.c+=it.carbs*m; T.f+=it.fat*m; });
+    const pct=Math.round(T.k/c.kcal*100);
+    body=`<div class="card" style="padding:0;overflow:hidden"><div class="media" style="aspect-ratio:16/9;border-radius:0"><img src="${S.img}"></div>
+     <div style="padding:14px"><div class="row"><b style="font-size:17px;flex:1">${esc(R.dish)}</b><span class="chip">${S.meal}</span></div>
+     <div class="grid4" style="margin-top:10px"><div class="stat"><b>${Math.round(T.k)}</b><span>kcal</span></div><div class="stat"><b>${Math.round(T.p)}g</b><span>protein</span></div><div class="stat"><b>${Math.round(T.c)}g</b><span>karbo</span></div><div class="stat"><b>${Math.round(T.f)}g</b><span>lemak</span></div></div>
+     <p class="tiny muted" style="margin:8px 0 0">${pct}% daripada sasaran harian (${c.kcal} kcal). Selepas ni baki: <b>${Math.round(c.kcal-ft.k-T.k)} kcal</b>.</p></div></div>
+    <div class="card"><h2>Makanan dikesan</h2><p class="tiny muted" style="margin:-4px 0 6px">Betulkan kuantiti kalau AI tersilap — kalori dikira semula.</p>
+     <div class="list">${R.items.map((it,i)=>`<div><div style="flex:1;${S.mult[i]?'':'opacity:.4'}"><b class="small">${esc(it.name)}</b><div class="tiny muted">${esc(it.portion)} · ${Math.round(it.protein*S.mult[i])}g protein</div><span class="conf ${it.confidence}">Keyakinan ${it.confidence}</span></div>
+      <div style="text-align:right"><b>${Math.round(it.kcal*S.mult[i])}</b><div class="qty"><button onclick="snapQ(${i},-0.5)">−</button><b>${S.mult[i]}×</b><button onclick="snapQ(${i},0.5)">+</button></div></div></div>`).join('')}</div></div>
+    ${R.advice?`<div class="note">🧠 <b>Nasihat AI:</b> ${esc(R.advice)}</div>`:''}
+    <div class="row" style="margin-top:12px"><button class="pri" style="flex:1;justify-content:center;padding:13px" onclick="snapSave()">✅ Masuk log harian</button><button onclick="snap.res=null;snapView()">↺ Analisa semula</button></div>`; }
+  openOv(`<div class="ovh"><button class="ghost" onclick="snap=null;closeOv()">‹ Batal</button><b style="flex:1;text-align:center">${S.res?'Keputusan':'Snap makanan'}</b><span style="width:60px"></span></div><div class="ovb">${body}</div>`); }
+function snapQ(i,d){ snap.mult[i]=Math.max(0,Math.round((snap.mult[i]+d)*2)/2); snapView(); }
+async function snapRun(){ snap.note=$('#snNote')?.value||''; snapView('busy');
+  try{ const c=calc(); const r=await window.aiFood(snap.img.split(',')[1],snap.note,DB.apiKey,{kcal:c.kcal,protein:c.protein,meal:snap.meal});
+    if(!r.is_food||!r.items?.length){ toast('Tiada makanan dikesan. Cuba ambil gambar semula.'); snap.res=null; snapView(); return; }
+    snap.res=r; snap.mult=r.items.map(()=>1); snapView();
+  }catch(e){ toast(e.message||'Gagal analisa'); snap.res=null; snapView(); } }
+function snapSave(){ const S=snap, L=(DB.food[foodDate]=DB.food[foodDate]||[]); let first=true;
+  S.res.items.forEach((it,i)=>{ if(!S.mult[i]) return; L.push({n:it.name,u:it.portion,k:it.kcal,p:it.protein,c:it.carbs,f:it.fat,q:S.mult[i],m:S.meal,ai:1,ph:first?S.thumb:undefined,dish:S.res.dish}); first=false; });
+  save(); snap=null; closeOv(); toast('Masuk log 📸'); }
+
+/* ---------- Progres ---------- */
+function vProg(){
+  const p=DB.profile, c=calc(), T=trendSeries(), reg=regression(), r=idealRange(p.height);
+  const lost=p.startKg-c.kg, b=bmi(c.kg,p.height);
+  const weeks=weeklyTable();
+  const pct=(lost/p.startKg*100);
+  const badges=[['🥉','Turun 1 kg',lost>=1],['🥈','Turun 3 kg',lost>=3],['🥇','Turun 5% berat',pct>=5],['🏅','Turun 10 kg',lost>=10],['💎','Turun 10% berat',pct>=10],['🔥','Timbang 7 hari berturut',weighStreak()>=7],['🏋️','10 sesi gym',DB.workouts.length>=10],['💪','50 sesi gym',DB.workouts.length>=50],['🎯','BMI < 25',b<25],['🏆','Capai sasaran',c.remain<=0]];
+  return `
+  <div class="card">
+   <div class="row"><h2 style="margin:0">Graf berat</h2><div class="spacer"></div><div class="seg">${[[30,'30h'],[90,'90h'],[0,'Semua']].map(([v,n])=>`<button class="${chartRange===v?'on':''}" onclick="chartRange=${v};render()">${n}</button>`).join('')}</div></div>
+   ${chart(T,p.goalKg)}
+   <div class="row tiny muted"><span>● berat harian</span><span style="color:var(--brand)">━ trend 7 hari</span><span style="color:var(--pos)">┅ sasaran</span></div>
+  </div>
+  <div class="card"><h2>Ringkasan</h2>
+   <div class="grid3">
+    <div class="stat"><b>${p.startKg}</b><span>mula (kg) · ${fmtD(p.startDate)}</span></div>
+    <div class="stat"><b>${r1(c.kg)}</b><span>sekarang (trend)</span></div>
+    <div class="stat"><b class="${lost>0?'pos':''}">${lost>0?'−':''}${r1(Math.abs(lost))}</b><span>dah turun (kg)</span></div>
+    <div class="stat"><b>${r1(c.remain)}</b><span>baki (kg)</span></div>
+    <div class="stat"><b>${r1(b)}</b><span>BMI · ${bmiCat(b)}</span></div>
+    <div class="stat"><b>${reg?r1(reg.perWeek):'-'}</b><span>kg/minggu (3 mgg)</span></div>
+   </div>
+   <p class="small" style="margin:10px 0 0">${etaText(c)}</p>
+   <p class="tiny muted">Julat berat sihat untuk ${p.height} cm: ${r.lo}–${r.hi} kg (BMI Asia).</p>
+  </div>
+  ${adviceCard(false)}
+  <div class="card"><h2>🏅 Pencapaian</h2><div class="row" style="gap:6px">${badges.map(([e,n,ok])=>`<div class="badge ${ok?'on':''}"><b>${e}</b>${n}</div>`).join('')}</div></div>
+  <div class="card"><h2>📅 Purata mingguan</h2>${weeks.length?`<table><tr><th>Minggu</th><th class="r">Purata</th><th class="r">Beza</th><th class="r">Gym</th><th class="r">Kcal/hari</th></tr>${weeks.map(w=>`<tr><td>${fmtD(w.s)}</td><td class="r">${r1(w.avg)}</td><td class="r ${w.diff<0?'pos':w.diff>0?'neg':''}">${w.diff==null?'-':(w.diff>0?'+':'')+r1(w.diff)}</td><td class="r">${w.gym}</td><td class="r">${w.kcal?Math.round(w.kcal):'-'}</td></tr>`).join('')}</table>`:'<p class="muted small">Tiada data lagi.</p>'}</div>
+  <div class="card"><h2>📏 Ukuran badan</h2>
+   <p class="tiny muted" style="margin-top:0">Ukur setiap 2 minggu. Kadang berat tak turun tapi pinggang mengecil — itu progres (lemak turun, otot naik).</p>
+   <div class="grid3"><label class="f">Pinggang (cm)<input id="m_w" type="number" step="0.5" inputmode="decimal"></label><label class="f">Perut/pusat (cm)<input id="m_b" type="number" step="0.5" inputmode="decimal"></label><label class="f">Lemak badan (%)<input id="m_f" type="number" step="0.1" inputmode="decimal"></label></div>
+   <button class="sm pri" onclick="addMeas()">Simpan ukuran</button>
+   ${DB.meas.length?`<table style="margin-top:10px"><tr><th>Tarikh</th><th class="r">Pinggang</th><th class="r">Perut</th><th class="r">Lemak %</th><th></th></tr>${DB.meas.slice().reverse().map((m,ri)=>`<tr><td>${fmtD(m.d)}</td><td class="r">${m.w||'-'}</td><td class="r">${m.b||'-'}</td><td class="r">${m.f||'-'}</td><td class="r"><button class="sm ghost danger" onclick="delMeas(${DB.meas.length-1-ri})">✕</button></td></tr>`).join('')}</table>`:''}
+   ${DB.meas.length>1?`<p class="small">Perubahan pinggang: <b class="pos">${r1((DB.meas[DB.meas.length-1].w||0)-(DB.meas[0].w||0))} cm</b> sejak ${fmtD(DB.meas[0].d)}</p>`:''}
+  </div>
+  <div class="card"><h2>⚖️ Rekod berat</h2>
+   <div class="row" style="margin-bottom:8px"><input id="wd" type="date" value="${today()}" max="${today()}" style="flex:1"><input id="wk" type="number" step="0.1" inputmode="decimal" placeholder="kg" style="width:90px"><button class="pri" onclick="addWeightAt()">+</button></div>
+   <table><tr><th>Tarikh</th><th class="r">Berat</th><th class="r">Trend</th><th></th></tr>${T.slice().reverse().slice(0,60).map(x=>`<tr><td>${fmtD(x.d)}</td><td class="r">${x.kg}</td><td class="r muted">${r1(x.tr)}</td><td class="r"><button class="sm ghost danger" onclick="delWeight('${x.d}')">✕</button></td></tr>`).join('')}</table>
+  </div>`;
+}
+function weeklyTable(){
+  const w=sortedW(); if(!w.length) return [];
+  const mon=d=>{ const x=new Date(d+'T12:00:00'); const k=(x.getDay()+6)%7; return addDays(d,-k); };
+  const g={}; w.forEach(x=>{ const s=mon(x.d); (g[s]=g[s]||[]).push(x.kg); });
+  const keys=Object.keys(g).sort(); let prev=null;
+  const rows=keys.map(s=>{ const avg=g[s].reduce((a,b)=>a+b)/g[s].length; const e=addDays(s,6);
+    const gym=DB.workouts.filter(x=>x.d>=s&&x.d<=e).length;
+    const fd=Object.keys(DB.food).filter(d=>d>=s&&d<=e&&DB.food[d].length); const kcal=fd.length?fd.reduce((a,d)=>a+foodTotals(d).k,0)/fd.length:0;
+    const r={s,avg,diff:prev==null?null:avg-prev,gym,kcal}; prev=avg; return r; });
+  return rows.reverse().slice(0,20);
+}
+function chart(T,goal){
+  let pts=T; if(chartRange&&pts.length){ const from=addDays(today(),-chartRange); pts=pts.filter(x=>x.d>=from); }
+  if(pts.length<2) return '<p class="muted small">Graf akan keluar selepas 2 hari timbang.</p>';
+  const W=640,H=230,L=36,R=10,Tp=10,B=24;
+  const d0=pts[0].d, span=Math.max(1,dayDiff(d0,pts[pts.length-1].d));
+  let lo=Math.min(...pts.map(p=>Math.min(p.kg,p.tr))), hi=Math.max(...pts.map(p=>Math.max(p.kg,p.tr)));
+  const showGoal=goal>=lo-4; if(showGoal) lo=Math.min(lo,goal);
+  lo=Math.floor(lo-0.5); hi=Math.ceil(hi+0.5);
+  const x=d=>L+(W-L-R)*dayDiff(d0,d)/span, y=v=>Tp+(H-Tp-B)*(hi-v)/(hi-lo);
+  const step=Math.max(1,Math.ceil((hi-lo)/5)); let g='';
+  for(let v=lo; v<=hi; v+=step) g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const lbl=[pts[0],pts[Math.floor(pts.length/2)],pts[pts.length-1]].map(p=>`<text x="${x(p.d)}" y="${H-6}" text-anchor="middle">${fmtD(p.d)}</text>`).join('');
+  const dots=pts.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.kg)}" r="2.6" fill="var(--muted)" opacity=".55"/>`).join('');
+  const line=pts.map((p,i)=>(i?'L':'M')+x(p.d).toFixed(1)+' '+y(p.tr).toFixed(1)).join(' ');
+  const gl=showGoal?`<line x1="${L}" x2="${W-R}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--pos)" stroke-dasharray="5 4"/><text x="${W-R}" y="${y(goal)-4}" text-anchor="end" style="fill:var(--pos)">sasaran ${goal}</text>`:'';
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin-top:8px">${g}${gl}${dots}<path d="${line}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>${lbl}</svg>`;
+}
+function addWeightAt(){ const d=$('#wd').value, v=parseFloat($('#wk').value); if(!d||!v||v<30||v>300) return toast('Isi tarikh & berat'); if(d>today()) return toast('Tarikh tak boleh masa depan');
+  DB.weights=DB.weights.filter(w=>w.d!==d); DB.weights.push({d,kg:r1(v)}); save(); toast('Disimpan'); render(); }
+function delWeight(d){ if(DB.weights.length<=1) return toast('Perlu sekurang-kurangnya 1 rekod'); if(!confirm('Padam rekod '+fmtD(d)+'?')) return; DB.weights=DB.weights.filter(w=>w.d!==d); save(); render(); }
+function addMeas(){ const w=+$('#m_w').value||null, b=+$('#m_b').value||null, f=+$('#m_f').value||null; if(!w&&!b&&!f) return toast('Isi sekurang-kurangnya satu ukuran');
+  DB.meas=DB.meas.filter(m=>m.d!==today()); DB.meas.push({d:today(),w,b,f}); DB.meas.sort((a,b)=>a.d<b.d?-1:1); save(); toast('Ukuran disimpan'); render(); }
+function delMeas(i){ if(!confirm('Padam ukuran ini?')) return; DB.meas.splice(i,1); save(); render(); }
+
+/* ---------- Panduan ---------- */
+function vGuide(){
+  const c=calc(), p=DB.profile;
+  return `<div class="card"><h2>📊 Pelan kau dikira macam ni</h2>
+   <table>
+    <tr><td>BMR (tenaga asas badan rehat)</td><td class="r">${c.bmr} kcal</td></tr>
+    <tr><td>TDEE (jumlah bakar sehari, termasuk gym ${p.gymDays}x)</td><td class="r">${c.tdee} kcal</td></tr>
+    <tr><td>Sasaran makan</td><td class="r"><b>${c.kcal} kcal</b></td></tr>
+    <tr><td>Defisit</td><td class="r">${c.tdee-c.kcal} kcal/hari ≈ ${r1(c.wkLoss)} kg/minggu</td></tr>
+    <tr><td>Protein (~2 g/kg berat sasaran)</td><td class="r">${c.protein} g</td></tr>
+    <tr><td>Lemak (~25% kalori)</td><td class="r">${c.fat} g</td></tr>
+    <tr><td>Karbohidrat (baki)</td><td class="r">${c.carb} g</td></tr>
+    <tr><td>Air</td><td class="r">${c.water} L</td></tr>
+    <tr><td>Langkah harian</td><td class="r">${c.steps.toLocaleString()}</td></tr>
+   </table>
+   <p class="tiny muted">Formula Mifflin-St Jeor. 1 kg lemak ≈ 7,700 kcal. Sasaran dikira semula secara automatik bila berat turun, dan app bagi cadangan pelarasan setiap minggu ikut kadar sebenar kau.</p></div>
+  <div class="card"><h2>📘 Panduan lengkap</h2>
+   <details open><summary>1. Prinsip asas kurus</summary><p class="small">Berat turun hanya bila <b>kalori masuk &lt; kalori keluar</b> (defisit). Gym bantu kekalkan otot supaya yang hilang ialah lemak, bukan otot — badan nampak tegap, bukan "kurus lembik". Protein tinggi + angkat berat + tidur cukup = kombinasi terbaik.</p></details>
+   <details><summary>2. Cara timbang yang betul</summary><ul class="small"><li>Setiap pagi, selepas tandas, sebelum makan & minum.</li><li>Guna penimbang yang sama, letak di lantai rata & keras.</li><li>Jangan panik bila naik 1 kg sehari — biasanya air (makan masin, karbo tinggi, kurang tidur, lepas gym kaki, haid).</li><li>Nilai progres ikut <b>purata mingguan</b>, bukan nombor harian.</li></ul></details>
+   <details><summary>3. Protein — kenapa penting</summary><p class="small">Protein jaga otot, kenyang lebih lama, dan badan bakar lebih tenaga untuk hadam protein. Sasaran kau: <b>${c.protein} g sehari</b>, bahagi 3–4 kali makan.</p><ul class="small"><li>100g dada ayam ≈ 31g</li><li>1 tin tuna ≈ 25g</li><li>1 skop whey ≈ 24g</li><li>150g yogurt Greek ≈ 15g</li><li>1 telur ≈ 6g · 1 putih telur ≈ 3.6g</li><li>100g tempe ≈ 19g</li><li>1 ekor ikan kembung ≈ 25g</li></ul></details>
+   <details><summary>4. Karbo & nasi</summary><p class="small">Tak perlu buang nasi. Kawal kepada 1–1.5 senduk sekali makan. Makan lebih banyak karbo sebelum & selepas gym untuk tenaga. Pilih nasi perang, oat, ubi keledek bila boleh — lebih serat, kenyang lebih lama.</p></details>
+   <details><summary>5. Makan di luar / mamak</summary><ul class="small"><li><b>Pilihan baik:</b> nasi ayam (dada, sup), ikan bakar, thosai, capati, mee sup, nasi campur (1 senduk nasi + ayam/ikan + 2 sayur), satay (tanpa nasi impit banyak).</li><li><b>Hadkan:</b> nasi lemak, roti canai, mee goreng, char kuey teow, nasi kandar banjir, gorengan.</li><li>Minta "kuah sikit", "nasi separuh", "tak nak kulit".</li><li>Minuman: kosong / kurang manis. Air manis ialah punca kalori tersembunyi paling besar.</li></ul></details>
+   <details><summary>6. Gym — prinsip utama</summary><ul class="small"><li><b>Progressive overload:</b> sedikit demi sedikit naik berat atau rep.</li><li><b>Teknik dahulu.</b> Rakam video atau minta trainer semak squat / RDL / bench.</li><li><b>Konsisten ${p.gymDays}x seminggu</b> lebih baik dari 6x seminggu kemudian berhenti.</li><li>Cardio bantu, tapi diet yang buat kurus. Langkah harian (NEAT) bakar lebih banyak dari 20 min treadmill.</li><li>Sakit sendi (bukan otot lenguh) = berhenti & tukar senaman.</li></ul></details>
+   <details><summary>7. Tidur & stres</summary><p class="small">Kurang tidur (&lt; 6 jam) naikkan hormon lapar (ghrelin), kurangkan kawalan diri, dan badan hilang lebih banyak otot. Sasaran 7–9 jam. Tidur & bangun pada waktu yang sama.</p></details>
+   <details><summary>8. Plateau (berat tak turun)</summary><ol class="small"><li>Tunggu 2 minggu — kadang air tertahan menyembunyikan lemak yang dah hilang.</li><li>Semak ketepatan log: minyak masak, sos, air manis, snek kecil.</li><li>Tambah langkah harian 2,000.</li><li>Kurangkan 100–150 kcal (app akan cadang di tab Progres).</li><li>Selepas 8–12 minggu diet, ambil <b>diet break</b> 1 minggu: makan pada TDEE (${c.tdee} kcal), kemudian sambung.</li></ol></details>
+   <details><summary>9. Selepas capai berat ideal</summary><p class="small">Naikkan kalori 100–150 kcal setiap minggu sehingga berat stabil (dalam julat ±1 kg). Teruskan timbang 2–3x seminggu & gym. Kebanyakan orang naik balik kerana terus kembali ke tabiat lama — kekalkan tabiat yang dah terbina.</p></details>
+   <details><summary>10. Suplemen (pilihan, bukan wajib)</summary><ul class="small"><li><b>Whey protein</b> — mudah capai protein.</li><li><b>Creatine monohydrate 3–5 g/hari</b> — bukti kukuh untuk kekuatan (berat naik ~1 kg air di awal, normal).</li><li><b>Kafein</b> sebelum gym — pilihan.</li><li>Elak "pil kurus" / fat burner — tak berkesan & boleh bahaya.</li></ul></details>
+  </div>
+  <div class="card"><p class="tiny muted" style="margin:0">⚠️ App ini memberi panduan umum berdasarkan formula standard dan bukan pengganti nasihat doktor, pakar diet atau jurulatih bertauliah. Nilai kalori makanan ialah anggaran.</p></div>`;
+}
+
+/* ---------- Tetapan ---------- */
+function vSet(){
+  return profileForm(false)+`
+  <div class="card"><h2>📸 AI snap makanan</h2>
+   <p class="small muted" style="margin-top:0">Masukkan API key Anthropic (Claude) kau sendiri. Key disimpan dalam phone ini sahaja dan dihantar terus ke Anthropic semasa analisa gambar. Dapatkan key di <b>console.anthropic.com</b> → API Keys. Setiap analisa dikenakan caj kecil pada akaun kau.</p>
+   <label class="f">API key<input id="apiKey" type="password" autocomplete="off" value="${esc(DB.apiKey||'')}" placeholder="sk-ant-..."></label>
+   <div class="row"><button class="pri sm" onclick="saveKey()">Simpan</button><button class="sm" onclick="testKey()">Uji key</button>${DB.apiKey?'<button class="sm danger" onclick="DB.apiKey=\'\';save();render()">Padam key</button>':''}</div>
+  </div>
+  <div class="card"><h2>🔊 Suara jurulatih</h2><div class="check" onclick="DB.voiceOn=!voiceOn();save();render()" style="cursor:pointer"><span style="flex:1">Suara tutorial, kiraan rep, rehat & kardio</span><span class="tog ${voiceOn()?'on':''}"><i></i></span></div>
+   <button class="sm" style="margin-top:8px" onclick="say(['c-mula','n-1','n-2','n-3'])">▶ Uji suara</button></div>
+  <div class="card"><h2>💾 Data & backup</h2>
+   <p class="small muted" style="margin-top:0">Semua data disimpan dalam phone ini sahaja. Buat backup selalu supaya tak hilang bila tukar phone / clear browser.</p>
+   <div class="row"><button onclick="exportData()">⬇️ Export backup</button><label class="btn">⬆️ Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importData(this)"></label></div>
+   <div class="row" style="margin-top:12px"><button class="danger" onclick="resetAll()">🗑️ Padam semua data</button></div>
+  </div>
+  <div class="card"><p class="tiny muted" style="margin:0">Berat Ideal v${APP_VERSION} · ${DB.weights.length} rekod berat · ${DB.workouts.length} sesi gym · ${Object.keys(DB.food).length} hari log makanan</p></div>`;
+}
+function saveKey(){ DB.apiKey=$('#apiKey').value.trim(); save(); toast(DB.apiKey?'API key disimpan':'API key dipadam'); render(); }
+async function testKey(){ const k=$('#apiKey').value.trim(); if(!k) return toast('Masukkan key dahulu'); if(!window.aiTest) return toast('Modul AI belum dimuat — semak internet');
+  toast('Menguji…'); try{ await window.aiTest(k); toast('✅ Key berfungsi'); }catch(e){ toast('❌ '+(e.status===401?'Key tidak sah':(e.message||'Gagal').slice(0,80))); } }
+function exportData(){ const {apiKey,...safe}=DB; const b=new Blob([JSON.stringify(safe,null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='berat-ideal-backup-'+today()+'.json'; a.click(); }
+function importData(inp){ const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.profile) throw 0; if(!confirm('Ganti semua data dengan backup ini?')) return; d.apiKey=DB.apiKey; localStorage.setItem(KEY,JSON.stringify(d)); DB=load(); toast('Backup dipulihkan'); render(); }catch(e){ toast('Fail backup tak sah'); } }; r.readAsText(f); }
+function resetAll(){ if(!confirm('Padam SEMUA data? Tindakan ini tak boleh diundur.')) return; if(!confirm('Pasti? Export backup dahulu jika perlu.')) return; localStorage.removeItem(KEY); DB=load(); tab='home'; render(); }
+
+/* ---------- start ---------- */
+render();
+document.addEventListener('click',e=>{ if(tab==='food' && $('#fres') && !$('#fres').innerHTML) showFoods(); });
+const _r=render; render=function(){ _r(); if(tab==='food') showFoods(); if(!DB.profile) suggestGoal(); };
+render();
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && !DB.draft && tab==='home') render(); });
+if('serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:'){
+  const hadCtrl=!!navigator.serviceWorker.controller; let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(hadCtrl&&!reloaded){ reloaded=true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    reg.update().catch(()=>{});
+    document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') reg.update().catch(()=>{}); });
+  }).catch(()=>{});
+}
+</script>
+<script type="module">
+// Analisa gambar makanan dengan Claude (SDK rasmi, terus dari browser guna API key pengguna sendiri)
+import Anthropic from "https://esm.sh/@anthropic-ai/sdk@1.23.0";
+const SCHEMA={type:'object',additionalProperties:false,required:['is_food','dish','items','advice'],properties:{
+  is_food:{type:'boolean',description:'false jika gambar bukan makanan/minuman'},
+  dish:{type:'string',description:'Nama ringkas hidangan, cth "Nasi campur"'},
+  items:{type:'array',items:{type:'object',additionalProperties:false,required:['name','portion','kcal','protein','carbs','fat','confidence'],properties:{
+    name:{type:'string'},portion:{type:'string',description:'Anggaran hidangan dalam unit Malaysia, cth "1.5 senduk (150g)", "1 ketul peha"'},
+    kcal:{type:'number'},protein:{type:'number'},carbs:{type:'number'},fat:{type:'number'},
+    confidence:{type:'string',enum:['tinggi','sederhana','rendah']}}}},
+  advice:{type:'string',description:'1-2 ayat nasihat praktikal untuk orang yang sedang turunkan berat badan'}}};
+const SYSTEM=`Anda pakar pemakanan yang mahir makanan Malaysia (Melayu, Cina, India, mamak, kedai, masakan rumah).
+Tugas: lihat gambar makanan, kenal pasti setiap komponen secara berasingan (nasi, setiap lauk, sayur, kuah, sambal, minuman), anggar saiz hidangan yang NAMPAK dalam gambar, dan kira kalori serta makro (gram) untuk hidangan tersebut.
+Panduan:
+- Guna unit biasa di Malaysia untuk hidangan: senduk nasi (~100g), ketul, keping, biji, gelas, sudu besar, mangkuk.
+- Ambil kira minyak masak, santan, gula dan kuah yang biasa digunakan untuk cara masakan yang kelihatan (goreng, gulai, masak lemak). Jangan terlalu rendah.
+- Jika pengguna beri nota (cth "nasi separuh"), ikut nota itu.
+- confidence: tinggi jika makanan & saiz jelas; sederhana jika saiz sukar dianggar; rendah jika jenis makanan pun kurang pasti.
+- Jika bukan makanan, set is_food=false dan items kosong.
+- Tulis nama makanan dan nasihat dalam Bahasa Melayu santai.`;
+window.aiFood=async(b64,note,apiKey,ctx)=>{
+  const client=new Anthropic({apiKey,dangerouslyAllowBrowser:true});
+  let r;
+  try{
+    r=await client.beta.messages.create({
+      model:'claude-opus-5-5',max_tokens:16000,
+      betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+      system:SYSTEM,
+      output_config:{format:{type:'json_schema',schema:SCHEMA}},
+      messages:[{role:'user',content:[
+        {type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},
+        {type:'text',text:`Waktu makan: ${ctx.meal}. Sasaran harian pengguna: ${ctx.kcal} kcal, ${ctx.protein} g protein.${note?`\nNota pengguna: ${note}`:''}\nAnalisa makanan dalam gambar ini.`}]}]
+    });
+  }catch(e){
+    if(e instanceof Anthropic.AuthenticationError) throw new Error('API key tidak sah. Semak di Tetapan.');
+    if(e instanceof Anthropic.PermissionDeniedError) throw new Error('API key tiada kebenaran untuk model ini.');
+    if(e instanceof Anthropic.RateLimitError) throw new Error('Terlalu banyak permintaan. Cuba lagi sebentar.');
+    if(e instanceof Anthropic.BadRequestError) throw new Error('Permintaan ditolak: '+(e.message||'').slice(0,120));
+    if(e instanceof Anthropic.APIConnectionError) throw new Error('Tiada sambungan internet.');
+    if(e instanceof Anthropic.APIError) throw new Error('Ralat pelayan AI ('+e.status+'). Cuba lagi.');
+    throw e;
+  }
+  if(r.stop_reason==='refusal') throw new Error('AI tidak dapat menganalisa gambar ini.');
+  if(r.stop_reason==='max_tokens') throw new Error('Jawapan AI terpotong. Cuba lagi.');
+  const txt=r.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+  return JSON.parse(txt);
+};
+window.aiTest=async(apiKey)=>{ const client=new Anthropic({apiKey,dangerouslyAllowBrowser:true});
+  await client.models.retrieve('claude-opus-5-5'); return true; };
+</script>
+</body>
+</html>
