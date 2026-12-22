@@ -1,0 +1,8 @@
+# Fail jana oleh pemeriksa widget (bukan sumber)
+.rounds.json
+*.svg
+kept/
+index.html
+preview.json
+start.js
+review.json
