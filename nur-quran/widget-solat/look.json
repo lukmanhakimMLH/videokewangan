@@ -1,0 +1,8 @@
+{"level": 1, "use": "personal", "core": "today's date (Masihi + Hijri), 6 prayer times by location, next prayer with countdown; large text", "asked": "large text, user is slightly short-sighted; tap opens the Quran app", "theme": false, "build": "meds",
+ "things": ["mihrab arch", "sun path across the sky", "mosque timetable board", "crescent moon", "prayer mat", "minaret"],
+ "ideas": [
+  {"name": "Mihrab arch", "body": "a pointed arch shape in deep green on cream, gold line", "holds": "next prayer name and time inside the arch, countdown under it", "detail": "no ornament, no pattern", "own": false, "ground": "#F6F1E4 #0E6B4A #B8892B #1B2A22 dark #0F1A15", "type": "default", "rows": "prayer name left, time right, next row filled green", "fit": 4, "calm": false},
+  {"name": "Sun path", "body": "a thin arc from dawn to night, dots at each prayer by real time", "holds": "dot position = time of day, filled dot = passed, ring = next", "detail": "no sky gradient, no sun art", "own": true, "ground": "#0B2E4A #F2C14E #E9EEF3 #7FA3C0 dark #06192A", "type": "rounded", "rows": "times under the arc", "fit": 3, "calm": false},
+  {"name": "Masjid board", "body": "dark green board with 6 big time cells like a mosque timetable", "holds": "6 cells name+time, next cell gold", "detail": "no clock face", "own": false, "ground": "#0E3B2C #F4E7C5 #D9A93A #FFFFFF dark #08241B", "type": "default", "rows": "grid 3x2 cells", "fit": 5, "calm": false},
+  {"name": "Calm card", "body": "white card, ink text, one green accent on next prayer", "holds": "next prayer hero, list of 6 times", "detail": "nothing else", "own": false, "ground": "#FFFFFF #1B2A22 #0E6B4A dark #111815", "type": "default", "rows": "name left, time right", "fit": 4, "calm": true}
+ ]}
