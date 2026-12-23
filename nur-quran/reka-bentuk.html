@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nur Quran — Mockup</title>
+<meta name="claude:search" content="A phone-style Quran app mockup in Malay: read surahs with tajwid colours and translation, per-ayat tadabbur, prayer times, a qibla compass and a tahajud tracker with zikir counter. One screen at a time with a bottom tab bar, large adjustable text and dark mode. Similar to a Muslim prayer and Quran reader app.">
+<meta name="theme-color" content="#0e6b4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --s:1;
+  --bg:#f4f1e8; --card:#fffdf7; --ink:#1b2a22; --muted:#5f6d65; --line:#e5dfcf;
+  --brand:#0e6b4a; --brand-soft:#e3f1ea; --gold:#b8892b; --gold-soft:#f6ecd5; --on-brand:#fff;
+  --t-mad:#d0342c; --t-qal:#1f6fd1; --t-idg:#7a7a7a; --t-ghn:#16a34a;
+}
+body.dark{
+  --bg:#0c1210; --card:#151e1a; --ink:#f1efe6; --muted:#a9b5ae; --line:#26332d;
+  --brand:#3fcf95; --brand-soft:#173a2c; --gold:#e6b956; --gold-soft:#3a3020; --on-brand:#06261a;
+  --t-mad:#ff6b61; --t-qal:#69a8ff; --t-idg:#a8a8a8; --t-ghn:#4ade80;
+}
+body.contrast{ --ink:#000; --muted:#222; --card:#fff; --bg:#fff; --line:#000; }
+body.dark.contrast{ --ink:#fff; --muted:#eee; --card:#000; --bg:#000; --line:#fff; }
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#d9d4c4;color:var(--ink);
+  font:calc(18px*var(--s))/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body.dark{background:#000}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* ---------- app shell: one screen at a time ---------- */
+.app{max-width:480px;margin:0 auto;height:100dvh;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.page{display:none;flex:1;flex-direction:column;min-height:0}
+.page.on{display:flex}
+.scr{flex:1;overflow-y:auto;padding:16px 16px 12px}
+.bar{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:var(--card);
+  padding:8px 2px calc(10px + env(safe-area-inset-bottom))}
+.bar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;
+  font-size:calc(13px*var(--s));color:var(--muted);font-weight:700;padding:4px 6px;border-radius:12px}
+.bar button b{font-size:calc(26px*var(--s));line-height:1.2}
+.bar button.act{color:var(--brand);background:var(--brand-soft)}
+
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hdr h2{margin:0;font-size:calc(25px*var(--s))}
+.hdr .mid{text-align:center;flex:1}
+.ico{flex:none;width:calc(50px*var(--s));height:calc(50px*var(--s));border-radius:14px;border:1px solid var(--line);
+  background:var(--card);display:grid;place-items:center;font-size:calc(22px*var(--s))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.muted{color:var(--muted)}
+.big{font-size:calc(40px*var(--s));font-weight:800;line-height:1.15}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:var(--brand);color:var(--on-brand);
+  font-weight:800;padding:calc(16px*var(--s));font-size:calc(19px*var(--s));margin-top:10px}
+.btn.ghost{background:var(--brand-soft);color:var(--brand)}
+.ar{font-family:"Amiri Quran","Amiri",serif;direction:rtl;text-align:right}
+
+/* tabs (segmented) */
+.seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;border-radius:12px;padding:calc(10px*var(--s)) 4px;font-weight:800;
+  font-size:calc(16px*var(--s));color:var(--muted)}
+.seg button.on{background:var(--brand);color:var(--on-brand)}
+.sub{display:none}.sub.on{display:block}
+
+/* home */
+.hero{background:linear-gradient(135deg,#0e6b4a,#0a4d36);color:#fff;border:0}
+.hero .muted{color:#cfe8dc}
+.ayah-day{background:var(--gold-soft);border-color:transparent}
+.ayah-day .ar{font-size:calc(30px*var(--s));line-height:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px 8px;text-align:center;font-weight:800;font-size:calc(18px*var(--s))}
+.tile b{display:block;font-size:calc(36px*var(--s))}
+
+/* quran list */
+.list button{display:flex;width:100%;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);
+  background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.list .no{flex:none;width:calc(44px*var(--s));height:calc(44px*var(--s));border-radius:12px;background:var(--gold-soft);
+  color:var(--gold);display:grid;place-items:center;font-weight:800}
+.list .nm{flex:1;font-weight:800}
+.list .nm small{display:block;font-weight:500;color:var(--muted);font-size:.8em}
+.list .ar{font-size:calc(26px*var(--s));color:var(--brand)}
+
+/* reader */
+.surah-head{text-align:center;padding:12px;border-radius:20px;background:var(--brand-soft);margin-bottom:12px}
+.surah-head .ar{text-align:center;font-size:calc(32px*var(--s));color:var(--brand)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.legend span{font-size:calc(14px*var(--s));font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.ayah{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 10px;margin-bottom:12px}
+.ayah.playing{border:3px solid var(--gold);background:var(--gold-soft)}
+.ayah .ar{font-size:calc(38px*var(--s));line-height:2.1}
+.ayah .tr{font-size:calc(19px*var(--s));margin-top:6px}
+.num{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;border:2px solid var(--gold);
+  color:var(--gold);font-size:.55em;font-family:sans-serif;font-weight:700;vertical-align:middle}
+.mad{color:var(--t-mad)} .qal{color:var(--t-qal)} .idg{color:var(--t-idg)} .ghn{color:var(--t-ghn)}
+.tools{display:flex;gap:8px;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.tools button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 4px;
+  font-size:calc(15px*var(--s));font-weight:700}
+.player{background:var(--card);border-top:1px solid var(--line);padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.player .pp{width:calc(52px*var(--s));height:calc(52px*var(--s));border-radius:50%;background:var(--brand);color:var(--on-brand);border:0;font-size:calc(22px*var(--s))}
+.player .info{flex:1;font-size:calc(15px*var(--s))}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:calc(14px*var(--s));font-weight:700;background:var(--bg)}
+
+/* tadabbur */
+.sheet h3{margin:4px 0 8px;font-size:calc(21px*var(--s));color:var(--brand)}
+.sheet p{margin:0 0 10px}
+.sheet .ar{font-size:calc(32px*var(--s));line-height:2}
+.quote{border-right:4px solid var(--gold);padding:8px 12px;background:var(--gold-soft);border-radius:12px;margin:8px 0}
+textarea.nota{width:100%;min-height:140px;border-radius:14px;border:1px solid var(--line);background:var(--bg);
+  padding:12px;font:inherit;color:var(--ink)}
+.pager{display:flex;gap:10px;margin-top:6px}
+.pager .btn{margin:0}
+
+/* solat */
+.prow{display:flex;justify-content:space-between;align-items:center;padding:calc(13px*var(--s)) 6px;border-bottom:1px solid var(--line);font-size:calc(21px*var(--s));font-weight:700}
+.prow:last-child{border:0}
+.prow.next{background:var(--brand-soft);color:var(--brand);border-radius:14px;padding-left:12px;padding-right:12px;border:0}
+
+/* kiblat */
+.compass{width:min(280px,75vw);aspect-ratio:1;margin:6px auto 8px;border-radius:50%;border:10px solid var(--brand-soft);
+  background:var(--card);position:relative;box-shadow:inset 0 0 0 2px var(--line)}
+.compass .d{position:absolute;font-weight:800;font-size:20px;color:var(--muted)}
+.rot{position:absolute;inset:0;transform:rotate(-67deg)}
+.needle{position:absolute;left:50%;top:50%;width:8px;height:36%;margin-left:-4px;transform:translateY(-100%);
+  background:linear-gradient(var(--gold),var(--brand));border-radius:4px}
+.kaaba{position:absolute;left:50%;top:4%;width:36px;margin-left:-18px;text-align:center;font-size:30px;transform:rotate(67deg)}
+.hub{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--brand)}
+.okay{text-align:center;background:#16a34a;color:#fff;border-radius:16px;padding:12px;font-weight:800;font-size:calc(20px*var(--s))}
+
+/* tahajud */
+.streak{display:flex;gap:12px;margin-bottom:14px}
+.streak .card{flex:1;text-align:center;margin:0;padding:12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal .h{font-size:calc(13px*var(--s));font-weight:800;color:var(--muted)}
+.cal .d{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-weight:700;
+  font-size:calc(16px*var(--s));border:1px solid var(--line);background:var(--bg);position:relative}
+.cal .d.ok{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.cal .d.ok::after{content:"✓";position:absolute;right:3px;top:0;font-size:11px}
+.cal .d.today{outline:3px solid var(--gold);outline-offset:1px}
+.cal .d.fut{opacity:.4}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .n{flex:none;width:calc(54px*var(--s));height:calc(54px*var(--s));border-radius:50%;background:var(--gold-soft);
+  color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:calc(24px*var(--s))}
+.step h3{margin:4px 0 6px;font-size:calc(22px*var(--s))}
+.dots{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--brand);width:26px;border-radius:5px}
+.zk{text-align:center}
+.zk .ar{text-align:center;font-size:calc(40px*var(--s));line-height:1.9}
+.zk .rm{font-style:italic;font-weight:700;font-size:calc(21px*var(--s))}
+.tap{width:min(210px,58vw);aspect-ratio:1;border-radius:50%;border:0;margin:16px auto 6px;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#1a8a62,#0a4d36);color:#fff;font-weight:800;box-shadow:0 10px 30px rgba(14,107,74,.35)}
+.tap span{font-size:calc(52px*var(--s));line-height:1}
+.tap small{font-size:calc(16px*var(--s));opacity:.85}
+.tap.done{background:radial-gradient(circle at 35% 30%,#e0b452,#a7781d)}
+
+/* settings */
+.set label{display:block;font-weight:800;margin-bottom:6px}
+.set input[type=range]{width:100%;accent-color:var(--brand);height:36px}
+.toggle{display:flex;justify-content:space-between;align-items:center;font-weight:800;padding:8px 0}
+.sw{width:64px;height:36px;border-radius:999px;border:0;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--brand)} .sw.on::after{left:32px}
+.preview{border:1px dashed var(--line);border-radius:16px;padding:12px;margin-top:8px}
+.preview .ar{font-size:calc(34px*var(--s))}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ============ UTAMA ============ -->
+<section class="page on" id="utama">
+<div class="scr">
+  <div class="hdr"><div><div class="muted">Assalamualaikum 👋</div><h2>Ahad, 20 Dis</h2><div class="muted">9 Rejab 1448H</div></div>
+    <button class="ico" data-go="tetapan" aria-label="Tetapan">⚙️</button></div>
+  <button class="card hero" data-go="solat" style="width:100%;text-align:left">
+    <div class="muted">Solat seterusnya · Kuala Lumpur</div>
+    <div class="big">Asar 4:21</div>
+    <div class="muted">lagi 1 jam 12 minit</div>
+  </button>
+  <div class="card ayah-day">
+    <div style="font-weight:800;color:var(--gold)">✨ AYAT HARI INI · Sabar</div>
+    <div class="ar">فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا</div>
+    <div>"Maka sesungguhnya tiap-tiap kesukaran disertai kemudahan."</div>
+    <div class="muted" style="margin-top:4px">Al-Insyirah 94:5</div>
+  </div>
+  <button class="btn" data-go="baca">▶ Sambung bacaan · Al-Ikhlas</button>
+</div>
+</section>
+
+<!-- ============ QURAN: SENARAI ============ -->
+<section class="page" id="quran">
+<div class="scr">
+  <div class="hdr"><h2>📖 Al-Quran</h2><button class="ico" data-go="tetapan" aria-label="Saiz tulisan">🔠</button></div>
+  <div class="seg"><button class="on">Surah</button><button>Juzuk</button><button>🔖 Tanda</button></div>
+  <div class="list">
+    <button><span class="no">1</span><span class="nm">Al-Fatihah<small>7 ayat</small></span><span class="ar">ٱلْفَاتِحَة</span></button>
+    <button><span class="no">36</span><span class="nm">Yasin<small>83 ayat</small></span><span class="ar">يس</span></button>
+    <button><span class="no">67</span><span class="nm">Al-Mulk<small>30 ayat</small></span><span class="ar">ٱلْمُلْك</span></button>
+    <button data-go="baca" style="border:2px solid var(--gold)"><span class="no">112</span><span class="nm">Al-Ikhlas<small>4 ayat · terakhir dibaca</small></span><span class="ar">ٱلْإِخْلَاص</span></button>
+  </div>
+  <div class="muted" style="text-align:center">…114 surah. Cari dengan nama atau nombor.</div>
+</div>
+</section>
+
+<!-- ============ QURAN: BACA ============ -->
+<section class="page" id="baca">
+<div class="scr">
+  <div class="hdr"><button class="ico" data-go="quran" aria-label="Kembali">←</button>
+    <div class="mid"><b>Al-Ikhlas</b><div class="muted">Juz 30 · Surah 112</div></div>
+    <button class="ico" data-go="tetapan" aria-label="Saiz tulisan">🔠</button></div>
+  <div class="ar" style="text-align:center;font-size:calc(30px*var(--s));margin-bottom:8px">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  <div class="legend"><span class="mad">● Mad</span><span class="qal">● Qalqalah</span><span class="idg">● Idgham</span><span class="ghn">● Ghunnah</span></div>
+
+  <div class="ayah playing">
+    <div class="ar">قُلْ هُوَ ٱللَّهُ أَحَ<span class="qal">دٌ</span> <span class="num">١</span></div>
+    <div class="tr">Katakanlah (wahai Muhammad): "(Tuhanku) ialah Allah Yang Maha Esa;</div>
+    <div class="tools"><button class="play">⏸</button><button>🔁</button><button data-go="tadabbur">💡 Tadabbur</button><button>🔖</button></div>
+  </div>
+  <div class="ayah">
+    <div class="ar">ٱللَّهُ ٱلصَّمَ<span class="qal">دُ</span> <span class="num">٢</span></div>
+    <div class="tr">"Allah Yang menjadi tumpuan sekalian makhluk untuk memohon sebarang hajat;</div>
+    <div class="tools"><button class="play">▶</button><button>🔁</button><button data-go="tadabbur">💡 Tadabbur</button><button>🔖</button></div>
+  </div>
+  <div class="ayah">
+    <div class="ar">لَمْ يَلِ<span class="qal">دْ</span> وَلَمْ يُ<span class="mad">و</span>لَ<span class="qal">دْ</span> <span class="num">٣</span></div>
+    <div class="tr">"Ia tiada beranak, dan Ia pula tidak diperanakkan;</div>
+    <div class="tools"><button class="play">▶</button><button>🔁</button><button data-go="tadabbur">💡 Tadabbur</button><button>🔖</button></div>
+  </div>
+  <div class="ayah">
+    <div class="ar">وَلَمْ يَكُ<span class="idg">ن لَّ</span>هُ<span class="mad">ۥ</span> كُفُوًا أَحَ<span class="qal">دٌۢ</span> <span class="num">٤</span></div>
+    <div class="tr">"Dan tidak ada sesiapapun yang serupa denganNya".</div>
+    <div class="tools"><button class="play">▶</button><button>🔁</button><button data-go="tadabbur">💡 Tadabbur</button><button>🔖</button></div>
+  </div>
+</div>
+<div class="player"><button class="pp">⏸</button><div class="info"><b>Mishary Alafasy</b><br><span class="muted">Ayat 1 · ulang 2/3</span></div><span class="chip">0.75x</span><span class="chip">🔁 3x</span></div>
+</section>
+
+<!-- ============ TADABBUR (satu bahagian satu masa) ============ -->
+<section class="page" id="tadabbur">
+<div class="scr sheet">
+  <div class="hdr"><button class="ico" data-go="baca" aria-label="Kembali">←</button>
+    <div class="mid"><b>Tadabbur</b><div class="muted">Al-Ikhlas · Ayat 1</div></div>
+    <button class="ico" aria-label="Dengar">▶️</button></div>
+  <div class="card" style="padding:10px 14px">
+    <div class="ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</div>
+  </div>
+  <div class="seg" id="tdSeg">
+    <button class="on" data-t="0">📜 Sebab</button><button data-t="1">🔍 Makna</button><button data-t="2">💎 Iktibar</button><button data-t="3">✍️ Nota</button>
+  </div>
+  <div class="card sub on">
+    <h3>📜 Sebab turun ayat</h3>
+    <p>Golongan musyrikin Makkah bertanya kepada Nabi ﷺ: "Terangkan kepada kami keturunan Tuhanmu." Mereka membayangkan Tuhan seperti berhala dan manusia yang ada asal usul.</p>
+    <p>Allah menjawab dengan surah ini. <span class="muted">(Riwayat at-Tirmizi daripada Ubay bin Ka'ab)</span></p>
+  </div>
+  <div class="card sub">
+    <h3>🔍 Huraian kalimah</h3>
+    <p><b>قُلْ (Qul): "Katakanlah."</b> Perintah untuk mengisytiharkan dengan berani, bukan sekadar menyimpan dalam hati.</p>
+    <p><b>أَحَدٌ (Ahad): "Esa."</b> Bukan sekadar "satu" dalam kiraan. <i>Ahad</i> bermaksud tunggal yang tidak boleh dibahagi, tiada bandingan dan tiada sekutu pada zat, sifat atau perbuatan-Nya.</p>
+  </div>
+  <div class="card sub">
+    <h3>💎 Pengajaran</h3>
+    <p>Inti agama adalah tauhid. Bila hati yakin hanya Allah yang Esa, hati tidak bergantung penuh kepada manusia, harta atau jawatan.</p>
+    <h3>🌱 Dalam hidup kau</h3>
+    <p>Bila risau tentang rezeki atau masa depan, mengadu kepada Allah dulu sebelum mengadu kepada orang lain.</p>
+    <div class="quote">Surah Al-Ikhlas menyamai sepertiga Al-Quran. (Riwayat al-Bukhari)</div>
+  </div>
+  <div class="card sub">
+    <h3>✍️ Nota aku</h3>
+    <textarea class="nota" placeholder="Tulis renungan kau sendiri di sini…"></textarea>
+  </div>
+  <div class="pager"><button class="btn ghost" id="tdPrev">‹ Sebelum</button><button class="btn" id="tdNext">Seterusnya ›</button></div>
+</div>
+</section>
+
+<!-- ============ SOLAT ============ -->
+<section class="page" id="solat">
+<div class="scr">
+  <div class="hdr"><h2>🕌 Waktu Solat</h2><button class="ico" aria-label="Peringatan">🔔</button></div>
+  <div class="card" style="text-align:center">
+    <div class="muted">📍 Kuala Lumpur · JAKIM</div>
+    <div class="big">01:12:40</div>
+    <div class="muted">lagi sebelum <b style="color:var(--brand)">Asar</b></div>
+  </div>
+  <div class="card">
+    <div class="prow"><span>🌄 Subuh</span><span>5:56</span></div>
+    <div class="prow muted"><span>☀️ Syuruk</span><span>7:15</span></div>
+    <div class="prow"><span>🌞 Zohor</span><span>1:14</span></div>
+    <div class="prow next"><span>🌤 Asar</span><span>4:21</span></div>
+    <div class="prow"><span>🌇 Maghrib</span><span>7:10</span></div>
+    <div class="prow"><span>🌙 Isyak</span><span>8:24</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ KIBLAT ============ -->
+<section class="page" id="kiblat">
+<div class="scr">
+  <div class="hdr"><h2>🧭 Arah Kiblat</h2><button class="ico" aria-label="Info">ⓘ</button></div>
+  <div class="compass">
+    <span class="d" style="left:50%;top:6px;transform:translateX(-50%)">U</span>
+    <span class="d" style="right:10px;top:50%;transform:translateY(-50%)">T</span>
+    <span class="d" style="left:50%;bottom:6px;transform:translateX(-50%)">S</span>
+    <span class="d" style="left:10px;top:50%;transform:translateY(-50%)">B</span>
+    <div class="rot"><div class="needle"></div><div class="kaaba">🕋</div></div><div class="hub"></div>
+  </div>
+  <div style="text-align:center"><div class="big">293°</div><div class="muted">7,030 km ke Makkah</div></div>
+  <div class="okay" style="margin-top:12px">✅ Arah tepat!</div>
+  <div class="muted" style="text-align:center;margin-top:10px">💡 Pegang telefon rata, jauh dari besi.</div>
+</div>
+</section>
+
+<!-- ============ TAHAJUD ============ -->
+<section class="page" id="tahajud">
+<div class="scr">
+  <div class="hdr"><h2>🌙 Tahajud</h2><button class="ico" aria-label="Penggera">⏰</button></div>
+  <div class="seg" id="thSeg"><button class="on">📅 Rekod</button><button>📋 Panduan</button><button>📿 Zikir</button></div>
+
+  <!-- Rekod -->
+  <div class="sub on">
+    <div class="streak">
+      <div class="card"><div class="big" style="font-size:calc(32px*var(--s))">🔥 4</div><div class="muted">malam berturut</div></div>
+      <div class="card"><div class="big" style="font-size:calc(32px*var(--s))">12</div><div class="muted">bulan ini</div></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px"><span>‹</span><span>Disember 2026</span><span>›</span></div>
+      <div class="cal" id="cal"></div>
+      <button class="btn" id="tick">✓ Aku bangun malam tadi</button>
+    </div>
+  </div>
+
+  <!-- Panduan: satu langkah satu skrin -->
+  <div class="sub">
+    <div class="card" style="text-align:center;padding:12px">
+      <div style="font-weight:800;color:var(--gold)">⏰ WAKTU TERBAIK MALAM INI</div>
+      <div style="font-size:calc(26px*var(--s));font-weight:800">2:19 – 5:50 pagi</div>
+    </div>
+    <div class="card" id="stepBox" style="min-height:230px"></div>
+    <div class="dots" id="stepDots"></div>
+    <div class="pager"><button class="btn ghost" id="stPrev">‹ Sebelum</button><button class="btn" id="stNext">Seterusnya ›</button></div>
+  </div>
+
+  <!-- Zikir: satu zikir satu skrin, tekan bulatan untuk kira -->
+  <div class="sub">
+    <div class="card zk">
+      <div class="ar" id="zkAr"></div>
+      <div class="rm" id="zkRm"></div>
+      <div class="muted" id="zkMk"></div>
+      <button class="tap" id="zkTap"><div><span id="zkN">0</span><br><small id="zkMax"></small></div></button>
+      <div class="muted">Tekan bulatan untuk kira</div>
+    </div>
+    <div class="dots" id="zkDots"></div>
+    <div class="pager"><button class="btn ghost" id="zkPrev">‹ Sebelum</button><button class="btn" id="zkNext">Seterusnya ›</button></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ TETAPAN ============ -->
+<section class="page" id="tetapan">
+<div class="scr set">
+  <div class="hdr"><button class="ico" data-back aria-label="Kembali">←</button><div class="mid"><h2>Tetapan</h2></div><span style="width:50px"></span></div>
+  <div class="card">
+    <label>🔠 Saiz tulisan: <span id="szv">100%</span></label>
+    <input id="sz" type="range" min="1" max="1.7" step="0.05" value="1">
+    <div class="preview"><div class="ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</div><div>Katakanlah: "Allah Yang Maha Esa"</div></div>
+  </div>
+  <div class="card">
+    <div class="toggle">🌙 Mod malam <button class="sw" id="dk"></button></div>
+    <div class="toggle">◐ Kontras tinggi <button class="sw" id="hc"></button></div>
+    <div class="toggle">🎨 Warna tajwid <button class="sw on"></button></div>
+  </div>
+  <div class="card">
+    <div class="toggle">🎙 Qari <span class="muted">Mishary Alafasy</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ BAR BAWAH ============ -->
+<nav class="bar" id="bar">
+  <button data-go="utama" class="act"><b>🏠</b>Utama</button>
+  <button data-go="quran"><b>📖</b>Quran</button>
+  <button data-go="solat"><b>🕌</b>Solat</button>
+  <button data-go="tahajud"><b>🌙</b>Tahajud</button>
+  <button data-go="kiblat"><b>🧭</b>Kiblat</button>
+</nav>
+</div>
+
+<script>
+// ---- navigation: one page at a time ----
+const tabOf={utama:'utama',quran:'quran',baca:'quran',tadabbur:'quran',solat:'solat',kiblat:'kiblat',tahajud:'tahajud',tetapan:null};
+let prev='utama', cur='utama';
+function go(id){
+  if(id===cur)return; prev=cur; cur=id;
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  const t=tabOf[id];
+  document.querySelectorAll('#bar button').forEach(b=>b.classList.toggle('act',b.dataset.go===t));
+  document.querySelector('#'+id+' .scr').scrollTop=0;
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){go(g.dataset.go);return}
+  if(e.target.closest('[data-back]'))go(prev==='tetapan'?'utama':prev);
+});
+
+// ---- segmented tabs ----
+function seg(segEl,subs,onChange){
+  const btns=[...segEl.querySelectorAll('button')];
+  const show=i=>{btns.forEach((b,j)=>b.classList.toggle('on',j===i));subs.forEach((s,j)=>s.classList.toggle('on',j===i));onChange&&onChange(i)};
+  btns.forEach((b,i)=>b.onclick=()=>show(i)); return show;
+}
+const tdSubs=[...document.querySelectorAll('#tadabbur .sub')];
+let td=0; const tdShow=seg(document.getElementById('tdSeg'),tdSubs,i=>td=i);
+document.getElementById('tdNext').onclick=()=>tdShow(Math.min(td+1,3));
+document.getElementById('tdPrev').onclick=()=>tdShow(Math.max(td-1,0));
+seg(document.getElementById('thSeg'),[...document.querySelectorAll('#tahajud .sub')]);
+
+// ---- settings ----
+const root=document.documentElement, sz=document.getElementById('sz');
+sz.oninput=()=>{root.style.setProperty('--s',sz.value);document.getElementById('szv').textContent=Math.round(sz.value*100)+'%'};
+document.getElementById('dk').onclick=e=>{document.body.classList.toggle('dark');e.target.classList.toggle('on')};
+document.getElementById('hc').onclick=e=>{document.body.classList.toggle('contrast');e.target.classList.toggle('on')};
+
+// ---- reader play highlight ----
+document.querySelectorAll('.ayah .play').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.ayah').forEach(a=>{a.classList.remove('playing');a.querySelector('.play').textContent='▶'});
+  b.closest('.ayah').classList.add('playing'); b.textContent='⏸';
+});
+
+// ---- tahajud calendar (1 Dis 2026 = Selasa) ----
+const cal=document.getElementById('cal');
+const done=new Set([1,2,4,6,7,9,11,13,16,17,18,19]); const today=20;
+['Is','Se','Ra','Kh','Ju','Sa','Ah'].forEach(h=>cal.insertAdjacentHTML('beforeend',`<div class="h">${h}</div>`));
+cal.insertAdjacentHTML('beforeend','<div></div>');
+for(let d=1;d<=31;d++){
+  const c=['d']; if(done.has(d))c.push('ok'); if(d===today)c.push('today'); if(d>today)c.push('fut');
+  cal.insertAdjacentHTML('beforeend',`<div class="${c.join(' ')}" data-d="${d}">${d}</div>`);
+}
+cal.onclick=e=>{const el=e.target.closest('.d'); if(!el||el.classList.contains('fut'))return; el.classList.toggle('ok')};
+document.getElementById('tick').onclick=e=>{cal.querySelector('[data-d="20"]').classList.add('ok');e.target.textContent='✓ Direkod! Alhamdulillah 🤲'};
+
+// ---- tahajud steps ----
+const steps=[
+ ['Bangun & baca doa bangun tidur','Sapu muka, buang rasa mengantuk. Niatkan bangun kerana Allah.'],
+ ['Ambil wuduk','Wuduk dengan tenang. Air sejuk bantu segarkan badan.'],
+ ['Solat sunat tahajud','Sekurang-kurangnya 2 rakaat, 2 rakaat satu salam. Tambah ikut kemampuan.<div class="ar" style="font-size:calc(26px*var(--s));margin-top:8px">أُصَلِّي سُنَّةَ التَّهَجُّدِ رَكْعَتَيْنِ لِلّٰهِ تَعَالَى</div><i>"Sahaja aku solat sunat tahajud dua rakaat kerana Allah Ta\'ala"</i>'],
+ ['Solat witir','1 atau 3 rakaat sebagai penutup solat malam.'],
+ ['Zikir & berdoa','Buka tab 📿 Zikir. Lepas itu berdoa, minta apa saja.<div class="quote">"Tuhan kita turun ke langit dunia setiap malam ketika tinggal sepertiga malam terakhir, lalu berfirman: Siapa yang berdoa kepada-Ku, akan Aku perkenankan…" (Riwayat al-Bukhari & Muslim)</div>']
+];
+let st=0; const sb=document.getElementById('stepBox'), sd=document.getElementById('stepDots');
+function drawStep(){
+  sb.innerHTML=`<div class="step"><span class="n">${st+1}</span><div><h3>${steps[st][0]}</h3><div>${steps[st][1]}</div></div></div>`;
+  sd.innerHTML=steps.map((_,i)=>`<i class="${i===st?'on':''}"></i>`).join('');
+}
+document.getElementById('stNext').onclick=()=>{st=Math.min(st+1,steps.length-1);drawStep()};
+document.getElementById('stPrev').onclick=()=>{st=Math.max(st-1,0);drawStep()};
+drawStep();
+
+// ---- zikir counter ----
+const zk=[
+ ['أَسْتَغْفِرُ اللّٰهَ الْعَظِيمَ','Astaghfirullahal \'azim','Aku memohon ampun kepada Allah Yang Maha Agung',100],
+ ['سُبْحَانَ اللّٰهِ','Subhanallah','Maha Suci Allah',33],
+ ['اَلْحَمْدُ لِلّٰهِ','Alhamdulillah','Segala puji bagi Allah',33],
+ ['اَللّٰهُ أَكْبَرُ','Allahu Akbar','Allah Maha Besar',34],
+ ['اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ','Allahumma solli \'ala sayyidina Muhammad','Ya Allah, limpahkan rahmat ke atas junjungan kami Nabi Muhammad',10]
+];
+const cnt=zk.map(()=>0); let zi=0;
+const $=id=>document.getElementById(id);
+function drawZk(){
+  const [a,r,m,max]=zk[zi];
+  $('zkAr').textContent=a; $('zkRm').textContent=r; $('zkMk').textContent=m;
+  $('zkN').textContent=cnt[zi]>=max?'✓':cnt[zi]; $('zkMax').textContent=cnt[zi]>=max?'Selesai':'/ '+max;
+  $('zkTap').classList.toggle('done',cnt[zi]>=max);
+  $('zkDots').innerHTML=zk.map((_,i)=>`<i class="${i===zi?'on':''}"></i>`).join('');
+}
+$('zkTap').onclick=()=>{const max=zk[zi][3]; cnt[zi]=cnt[zi]>=max?0:cnt[zi]+1; if(navigator.vibrate)navigator.vibrate(cnt[zi]>=max?[60,40,60]:15); drawZk()};
+$('zkNext').onclick=()=>{zi=Math.min(zi+1,zk.length-1);drawZk()};
+$('zkPrev').onclick=()=>{zi=Math.max(zi-1,0);drawZk()};
+drawZk();
+</script>
+</body>
+</html>

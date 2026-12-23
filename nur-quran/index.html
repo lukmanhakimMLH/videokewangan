@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nur Quran</title>
+<meta name="description" content="Al-Quran 30 juzuk dengan warna tajwid, terjemahan Bahasa Melayu dan tulisan besar.">
+<meta name="theme-color" content="#0e6b4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nur Quran">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+<!-- UTAMA -->
+<section class="page" id="utama">
+  <div class="scr">
+    <div class="hdr">
+      <div><div class="muted">Assalamualaikum 👋</div><h2 id="tarikh">&nbsp;</h2><div class="muted" id="hijri">&nbsp;</div></div>
+      <a class="ico" href="#tetapan" aria-label="Tetapan">⚙️</a>
+    </div>
+    <a class="btn" id="sambung" href="#quran">📖 Mula membaca</a>
+    <div class="card ayah-day" id="harian"></div>
+    <h3 class="sec">Surah pilihan</h3>
+    <div class="chips" id="pilihan"></div>
+  </div>
+</section>
+
+<!-- QURAN: SENARAI -->
+<section class="page" id="quran">
+  <div class="scr">
+    <div class="hdr"><h2>📖 Al-Quran</h2><a class="ico" href="#tetapan" aria-label="Tetapan">🔠</a></div>
+    <div class="seg" id="qSeg"><button class="on" data-v="surah">Surah</button><button data-v="juz">Juzuk</button><button data-v="tanda">🔖 Tanda</button></div>
+    <input id="cari" class="cari" type="search" placeholder="Cari surah: nama, nombor, atau 2:255" autocomplete="off">
+    <div class="list" id="senarai"></div>
+  </div>
+</section>
+
+<!-- BACA -->
+<section class="page" id="baca">
+  <div class="topbar">
+    <a class="ico" href="#quran" aria-label="Kembali">←</a>
+    <div class="mid"><b id="bTajuk">&nbsp;</b><div class="muted" id="bSub">&nbsp;</div></div>
+    <button class="ico" id="bSaiz" aria-label="Saiz tulisan">🔠</button>
+  </div>
+  <div class="scr" id="bScr">
+    <div class="legend" id="legend"></div>
+    <div id="ayat"></div>
+    <div class="pager" id="bPager"></div>
+  </div>
+</section>
+
+<!-- SOLAT / KIBLAT / TAHAJUD: fasa seterusnya -->
+<section class="page" id="solat"><div class="scr"><div class="hdr"><h2>🕌 Waktu Solat</h2></div>
+  <div class="card soon"><b>Akan datang (Fasa 3)</b><p>Waktu solat ikut lokasi kau. Sementara itu, guna widget Waktu Solat di Home Screen.</p></div></div></section>
+<section class="page" id="tahajud"><div class="scr"><div class="hdr"><h2>🌙 Tahajud</h2></div>
+  <div class="card soon"><b>Akan datang (Fasa 4)</b><p>Kalendar rekod bangun malam, panduan tahajud dan kaunter zikir.</p></div></div></section>
+<section class="page" id="kiblat"><div class="scr"><div class="hdr"><h2>🧭 Kiblat</h2></div>
+  <div class="card soon"><b>Akan datang (Fasa 3)</b><p>Kompas arah Kaabah guna GPS dan kompas telefon.</p></div></div></section>
+
+<!-- TETAPAN -->
+<section class="page" id="tetapan">
+  <div class="scr set">
+    <div class="hdr"><button class="ico" id="tBack" aria-label="Kembali">←</button><div class="mid"><h2>Tetapan</h2></div><span class="ico ghost"></span></div>
+    <div class="card">
+      <label for="sAr">Saiz tulisan Arab: <b id="vAr"></b></label>
+      <input id="sAr" type="range" min="28" max="72" step="2">
+      <label for="sTr">Saiz terjemahan: <b id="vTr"></b></label>
+      <input id="sTr" type="range" min="16" max="34" step="1">
+      <label for="sUi">Saiz menu &amp; butang: <b id="vUi"></b></label>
+      <input id="sUi" type="range" min="1" max="1.5" step="0.05">
+      <div class="preview"><div class="ar" id="pvAr"></div><div class="tr">Katakanlah: "Dialah Allah Yang Maha Esa"</div></div>
+    </div>
+    <div class="card">
+      <div class="toggle"><span>🎨 Warna tajwid</span><button class="sw" id="oTajwid" aria-label="Warna tajwid"></button></div>
+      <div class="toggle"><span>🇲🇾 Terjemahan Melayu</span><button class="sw" id="oTerj" aria-label="Terjemahan"></button></div>
+      <div class="toggle"><span>🌙 Mod malam</span><button class="sw" id="oGelap" aria-label="Mod malam"></button></div>
+      <div class="toggle"><span>🔳 Kontras tinggi</span><button class="sw" id="oKontras" aria-label="Kontras tinggi"></button></div>
+    </div>
+    <div class="card muted small" id="sumber"></div>
+  </div>
+</section>
+
+<nav class="bar" id="bar">
+  <a href="#utama" data-t="utama"><b>🏠</b>Utama</a>
+  <a href="#quran" data-t="quran"><b>📖</b>Quran</a>
+  <a href="#solat" data-t="solat"><b>🕌</b>Solat</a>
+  <a href="#tahajud" data-t="tahajud"><b>🌙</b>Tahajud</a>
+  <a href="#kiblat" data-t="kiblat"><b>🧭</b>Kiblat</a>
+</nav>
+
+<div class="sheet-bg" id="sheetBg" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" hidden></div>
+</div>
+<script src="harian.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
