@@ -9,7 +9,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem("nq." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("nq." + k, JSON.stringify(v)); } catch {} },
 };
-const DEF = { ar: 38, tr: 20, ui: 1, tajwid: true, terj: true, gelap: null, kontras: false };
+const DEF = { ar: 38, tr: 20, ui: 1, tajwid: true, terj: true, gelap: null, kontras: false, ulang: 1, laju: 1, ikut: true, bism: true };
 const cfg = Object.assign({}, DEF, store.get("cfg", {}));
 let marks = store.get("tanda", []);           // [{s, a, t}]
 let last = store.get("akhir", null);          // {s, a, j?}
@@ -80,10 +80,17 @@ function applyCfg() {
   $("sAr").value = cfg.ar; $("sTr").value = cfg.tr; $("sUi").value = cfg.ui;
   $("oTajwid").classList.toggle("on", cfg.tajwid); $("oTerj").classList.toggle("on", cfg.terj);
   $("oGelap").classList.toggle("on", dark); $("oKontras").classList.toggle("on", cfg.kontras);
+  $("oIkut").classList.toggle("on", cfg.ikut); $("oBism").classList.toggle("on", cfg.bism);
+  document.querySelectorAll("#sUlang button").forEach(b => b.classList.toggle("on", +b.dataset.v === cfg.ulang));
+  document.querySelectorAll("#sLaju button").forEach(b => b.classList.toggle("on", +b.dataset.v === cfg.laju));
+  $("pUlang").textContent = "🔁 " + (cfg.ulang ? cfg.ulang + "x" : "∞"); $("pUlang").classList.toggle("on", cfg.ulang !== 1);
+  $("pLaju").textContent = cfg.laju + "x"; $("pLaju").classList.toggle("on", cfg.laju !== 1);
 }
 const saveCfg = () => { store.set("cfg", cfg); applyCfg(); };
 for (const [id, key, num] of [["sAr", "ar", 1], ["sTr", "tr", 1], ["sUi", "ui", 1]]) $(id).addEventListener("input", e => { cfg[key] = +e.target.value; saveCfg(); });
 for (const [id, key] of [["oTajwid", "tajwid"], ["oTerj", "terj"], ["oKontras", "kontras"]]) $(id).addEventListener("click", () => { cfg[key] = !cfg[key]; saveCfg(); });
+for (const [id, key] of [["oIkut", "ikut"], ["oBism", "bism"]]) $(id).addEventListener("click", () => { cfg[key] = !cfg[key]; saveCfg(); });
+for (const [id, key] of [["sUlang", "ulang"], ["sLaju", "laju"]]) $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cfg[key] = +b.dataset.v; saveCfg(); player.rate(); });
 $("oGelap").addEventListener("click", () => { cfg.gelap = !document.body.classList.contains("dark"); saveCfg(); });
 
 // ---------- toast & sheet ----------
@@ -167,7 +174,7 @@ function ayahHtml(sn, an, ay, juzMode) {
     <div class="ar tjx ${cfg.tajwid ? "tj" : ""}">${tajwid(ay[0], true)} <span class="num">${arNum(an)}</span></div>
     ${sajdah ? `<span class="sajdah">۩ Ayat sajdah</span>` : ""}
     <div class="tr">${esc(ay[1])}</div>
-    <div class="tools"><span class="ref">${juzMode ? esc(surah(sn).ms) + " " : ""}${sn}:${an}</span>
+    <div class="tools"><button data-act="dengar" aria-label="Dengar ayat ${an}">▶</button><span class="ref">${juzMode ? esc(surah(sn).ms) + " " : ""}${sn}:${an}</span>
       <button data-act="salin" aria-label="Salin ayat ${an}">📋 Salin</button>
       <button data-act="tanda" class="${isMarked(sn, an) ? "on" : ""}" aria-label="Penanda ayat ${an}" aria-pressed="${isMarked(sn, an)}">🔖</button></div>
   </article>`;
@@ -182,6 +189,7 @@ async function renderReader(mode, n, goS, goA) {
   const box = $("ayat");
   const same = current && current.mode === mode && current.n === n;
   if (!same) {
+    player.stop();
     current = { mode, n };
     box.innerHTML = `<div class="loading">Memuatkan…</div>`;
     $("bPager").innerHTML = "";
@@ -234,6 +242,7 @@ function watchReading() {
 $("ayat").addEventListener("click", async e => {
   const b = e.target.closest("button[data-act]"); if (!b) return;
   const el = b.closest(".ayah"), s = +el.dataset.s, a = +el.dataset.a;
+  if (b.dataset.act === "dengar") { player.tapAyah(s, a); return; }
   if (b.dataset.act === "tanda") {
     const on = !isMarked(s, a);
     marks = on ? [...marks, { s, a, t: Date.now() }] : marks.filter(m => !(m.s === s && m.a === a));
@@ -262,11 +271,109 @@ $("sheet").addEventListener("click", e => {
   cfg[k] = Math.max(lim[0], Math.min(lim[1], cfg[k] + +d)); saveCfg(); toast((k === "ar" ? "Arab " : "Terjemahan ") + cfg[k] + "px");
 });
 
+// ---------- AUDIO: Mishary Alafasy, satu fail setiap ayat ----------
+const pad3 = n => String(n).padStart(3, "0");
+const AUDIO_SRC = [
+  (s, a) => `https://everyayah.com/data/Alafasy_128kbps/${pad3(s)}${pad3(a)}.mp3`,
+  (s, a) => `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${IDX.surahs.slice(0, s - 1).reduce((t, x) => t + x.c, 0) + a}.mp3`,
+];
+const player = (() => {
+  const au = new Audio();
+  au.preload = "auto";
+  let list = [], i = -1, rep = 0, bism = false, srcTry = 0, active = false;
+  const cur = () => list[i];
+  const elOf = ([s, a]) => $(`a-${s}-${a}`);
+  const setBtn = () => { const playing = active && !au.paused; $("pPlay").textContent = playing ? "⏸" : "▶"; $("pPlay").setAttribute("aria-label", playing ? "Jeda" : "Main");
+    document.querySelectorAll(".ayah .tools button[data-act=dengar]").forEach(b => (b.textContent = "▶"));
+    if (active && cur()) { const b = elOf(cur())?.querySelector("button[data-act=dengar]"); if (b) b.textContent = playing ? "⏸" : "▶"; } };
+  const info = txt => ($("pInfo").textContent = txt);
+  const label = () => { const [s, a] = cur(); return `${surah(s).ms} ${s}:${a}` + (bism ? " · Bismillah" : cfg.ulang !== 1 ? ` · ulang ${rep + 1}/${cfg.ulang || "∞"}` : ""); };
+  function load(s, a) {
+    srcTry = 0;
+    au.src = AUDIO_SRC[0](s, a); au.playbackRate = cfg.laju;
+    au.play().catch(() => {});
+  }
+  function begin(withBism = true) {
+    const [s, a] = cur();
+    bism = withBism && cfg.bism && a === 1 && s !== 1 && s !== 9;
+    document.querySelectorAll(".ayah.playing").forEach(x => x.classList.remove("playing"));
+    const el = elOf(cur());
+    if (el) { el.classList.add("playing"); if (cfg.ikut) el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+    last = { s, a, ...(current?.mode === "j" ? { j: current.n } : {}) }; store.set("akhir", last);
+    bism ? load(1, 1) : load(s, a);
+    info(label()); meta();
+  }
+  function meta() {
+    if (!("mediaSession" in navigator) || !cur()) return;
+    const [s, a] = cur();
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: `${surah(s).ms} ${s}:${a}`, artist: "Mishary Alafasy", album: "Nur Quran", artwork: [{ src: "icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch {}
+  }
+  function startFrom(s, a) {
+    list = [...document.querySelectorAll("#ayat .ayah")].map(el => [+el.dataset.s, +el.dataset.a]);
+    i = list.findIndex(([x, y]) => x === s && y === a); if (i < 0) return;
+    rep = 0; active = true; begin(true);
+  }
+  function step(d) {
+    if (!active) return;
+    const j = i + d; if (j < 0 || j >= list.length) return;
+    i = j; rep = 0; begin(true);
+  }
+  function topVisible() {
+    const top = $("bScr").getBoundingClientRect().top;
+    const el = [...document.querySelectorAll("#ayat .ayah")].find(x => x.getBoundingClientRect().bottom > top + 40);
+    return el ? [+el.dataset.s, +el.dataset.a] : null;
+  }
+  au.addEventListener("ended", () => {
+    if (!active) return;
+    if (bism) { bism = false; const [s, a] = cur(); load(s, a); info(label()); return; }
+    rep++;
+    if (cfg.ulang === 0 || rep < cfg.ulang) { au.currentTime = 0; au.play().catch(() => {}); info(label()); return; }
+    if (i + 1 >= list.length) { stop(); info("Selesai ✓"); toast("✓ Selesai dibaca"); return; }
+    i++; rep = 0; begin(true);
+  });
+  au.addEventListener("error", () => {
+    if (!active || !au.src) return;
+    const [s, a] = bism ? [1, 1] : cur();
+    if (++srcTry < AUDIO_SRC.length) { au.src = AUDIO_SRC[srcTry](s, a); au.playbackRate = cfg.laju; au.play().catch(() => {}); return; }
+    stop(); info("Audio tidak dapat dimainkan"); toast("Audio tidak dapat dimainkan. Semak sambungan internet.");
+  });
+  au.addEventListener("waiting", () => active && ($("pPlay").textContent = "⏳"));
+  au.addEventListener("playing", () => { au.playbackRate = cfg.laju; setBtn(); });
+  au.addEventListener("pause", setBtn);
+  au.addEventListener("play", setBtn);
+  function stop() {
+    active = false; au.pause(); au.removeAttribute("src"); au.load();
+    document.querySelectorAll(".ayah.playing").forEach(x => x.classList.remove("playing"));
+    setBtn(); info("Tekan ▶ untuk dengar");
+  }
+  function toggle() {
+    if (active) { au.paused ? au.play().catch(() => {}) : au.pause(); return; }
+    const p = topVisible(); if (p) startFrom(...p);
+  }
+  if ("mediaSession" in navigator) {
+    const ms = navigator.mediaSession;
+    try { ms.setActionHandler("play", () => au.play()); ms.setActionHandler("pause", () => au.pause());
+      ms.setActionHandler("previoustrack", () => step(-1)); ms.setActionHandler("nexttrack", () => step(1)); } catch {}
+  }
+  return {
+    stop,
+    rate() { au.playbackRate = cfg.laju; if (active && cur()) info(label()); },
+    tapAyah(s, a) { const c = cur(); if (active && c && c[0] === s && c[1] === a) toggle(); else startFrom(s, a); },
+    toggle, step,
+  };
+})();
+$("pPlay").addEventListener("click", () => player.toggle());
+$("pPrev").addEventListener("click", () => player.step(-1));
+$("pNext").addEventListener("click", () => player.step(1));
+$("pUlang").addEventListener("click", () => { const L = [1, 2, 3, 5, 0]; cfg.ulang = L[(L.indexOf(cfg.ulang) + 1) % L.length]; saveCfg(); player.rate(); toast("Ulang setiap ayat: " + (cfg.ulang || "tanpa henti") + (cfg.ulang ? "x" : "")); });
+$("pLaju").addEventListener("click", () => { const L = [0.75, 1, 1.25]; cfg.laju = L[(L.indexOf(cfg.laju) + 1) % L.length]; saveCfg(); player.rate(); toast("Kelajuan " + cfg.laju + "x"); });
+
 // ---------- navigasi ----------
 const TAB = { utama: "utama", quran: "quran", baca: "quran", solat: "solat", tahajud: "tahajud", kiblat: "kiblat", tetapan: null };
 let prevHash = "#utama";
 $("tBack").addEventListener("click", () => { location.hash = prevHash && prevHash !== "#tetapan" ? prevHash : "#utama"; });
 function show(page) {
+  if (page !== "baca") player.stop();
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === page));
   document.querySelectorAll("#bar a").forEach(a => a.classList.toggle("act", a.dataset.t === TAB[page]));
   document.body.classList.toggle("reading", page === "baca");
