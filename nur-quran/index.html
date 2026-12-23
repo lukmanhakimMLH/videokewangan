@@ -52,6 +52,14 @@
     <div id="ayat"></div>
     <div class="pager" id="bPager"></div>
   </div>
+  <div class="player" id="player">
+    <div class="info"><b>Mishary Alafasy</b><span class="muted" id="pInfo">Tekan ▶ untuk dengar</span></div>
+    <button class="chip" id="pUlang" aria-label="Ulang setiap ayat">🔁 1x</button>
+    <button class="pb" id="pPrev" aria-label="Ayat sebelum">⏮</button>
+    <button class="pp" id="pPlay" aria-label="Main">▶</button>
+    <button class="pb" id="pNext" aria-label="Ayat seterusnya">⏭</button>
+    <button class="chip" id="pLaju" aria-label="Kelajuan">1x</button>
+  </div>
 </section>
 
 <!-- SOLAT / KIBLAT / TAHAJUD: fasa seterusnya -->
@@ -80,6 +88,15 @@
       <div class="toggle"><span>🇲🇾 Terjemahan Melayu</span><button class="sw" id="oTerj" aria-label="Terjemahan"></button></div>
       <div class="toggle"><span>🌙 Mod malam</span><button class="sw" id="oGelap" aria-label="Mod malam"></button></div>
       <div class="toggle"><span>🔳 Kontras tinggi</span><button class="sw" id="oKontras" aria-label="Kontras tinggi"></button></div>
+    </div>
+    <div class="card">
+      <h3 class="sec" style="margin-top:0">🎧 Audio (Mishary Alafasy)</h3>
+      <label>Ulang setiap ayat</label>
+      <div class="seg" id="sUlang"><button data-v="1">1x</button><button data-v="2">2x</button><button data-v="3">3x</button><button data-v="5">5x</button><button data-v="0">∞</button></div>
+      <label>Kelajuan bacaan</label>
+      <div class="seg" id="sLaju"><button data-v="0.75">0.75x</button><button data-v="1">1x</button><button data-v="1.25">1.25x</button></div>
+      <div class="toggle"><span>📍 Skrin ikut ayat yang dibaca</span><button class="sw" id="oIkut" aria-label="Skrin ikut ayat"></button></div>
+      <div class="toggle"><span>🕌 Bismillah sebelum surah</span><button class="sw" id="oBism" aria-label="Bismillah sebelum surah"></button></div>
     </div>
     <div class="card muted small" id="sumber"></div>
   </div>

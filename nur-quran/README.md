@@ -14,8 +14,14 @@ Di iPhone: buka dalam Safari, tekan Kongsi, pilih **Add to Home Screen**.
 - Ayat Hari Ini dengan renungan ringkas
 - Boleh baca tanpa internet untuk surah yang pernah dibuka
 
+## Fasa 2 (siap)
+- Audio setiap ayat oleh Mishary Alafasy (everyayah.com, dengan sandaran cdn.islamic.network)
+- Tekan ▶ pada ayat, atau guna pemain di bawah skrin: ayat sebelum/seterusnya, main berterusan
+- Ulang setiap ayat 1x, 2x, 3x, 5x atau tanpa henti; kelajuan 0.75x, 1x, 1.25x
+- Ayat yang sedang dibaca bertukar warna dan skrin ikut ayat itu; Bismillah sebelum surah
+- Kawalan di skrin kunci (Media Session)
+
 ## Seterusnya
-- Fasa 2: audio setiap ayat (Mishary Alafasy), ulang ayat
 - Fasa 3: waktu solat dan kiblat
 - Fasa 4: tadabbur, tahajud
 - Fasa 5: offline penuh, muat turun audio

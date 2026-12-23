@@ -1,5 +1,5 @@
 // Nur Quran service worker: kerangka app disimpan semasa pasang; ayat dan fon disimpan bila dibuka (boleh baca tanpa internet).
-const VERSION = "nq-v1";
+const VERSION = "nq-v2";
 const SHELL = ["./", "index.html", "app.css", "app.js", "harian.js", "manifest.webmanifest", "fonts/amiri-quran.woff2", "data/index.json", "data/s/001.json", "data/s/112.json", "icon-192.png"];
 
 self.addEventListener("install", e => {
